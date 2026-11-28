@@ -10,11 +10,22 @@ sidebar:
 In the app, Build mode works on **projects**. **Add project** (next to the project picker under the text box, or on
 the start page) offers three ways:
 
-- **Link an existing folder.** Paste its full path once. The harness checks it is the top folder of a git
-  repository and shows its branch, whether it is clean, and the detected stack and version, or exactly what is
-  wrong. Linked folders are stored by name in your `config.json`.
+- **Link an existing folder.** Choose **Browse…** to pick it in your computer's own folder dialog, or paste its full
+  path. The harness checks it is the top folder of a git repository and shows its branch, whether it is clean, and
+  the detected stack and version, or exactly what is wrong. If it finds checks the project already has, it says
+  "checks detected (will be enabled automatically)" and turns them on when you link. A folder that is not a git
+  repository yet gets **Initialize Git & link**: it shows the command, and runs `git init` only after you confirm.
+  Linked folders are stored by name in your `config.json`.
 - **Clone from a git URL.** A shallow clone of an `https://` URL into `projects/<name>`.
-- **New Astro project.** `npm create astro@latest` into `projects/<name>`, then a first commit.
+- **New project.** Pick a starter: **Astro**, **Next.js**, **Vite + React**, or **Blank HTML / JS**. The first three
+  run their official `create` command (`npm create astro@latest`, `npx create-next-app@latest`,
+  `npm create vite@latest`) into `projects/<name>`. **Blank HTML / JS** downloads nothing: it writes `index.html`,
+  `style.css`, `app.js` and `package.json`, ready in under a second. Each ends with `git init` and a first commit.
+
+**Built-in stacks.** Astro, Next.js and Vite each come with their checks, notes for the reviewer, and a **Preview**
+command, so they work as soon as you link or create one. A Node project of any other kind with a `dev` script in its
+`package.json` gets that script as its **Preview**. The Next.js and Vite stacks are in `config.example.json`, which a
+new `config.json` starts from; an older `config.json` can copy the `nextjs` and `vite` entries from it.
 
 **Not an Astro project?** The app finds the checks the project already has and offers **Set up checks**: `package.json`
 scripts, a Ruby `bin/check`, Rake or RSpec, Python tests, `go vet` and `go test`, `cargo check` and `cargo test`, or a
@@ -22,8 +33,9 @@ Makefile's `check` or `test`. You see the exact commands first; **Add these chec
 that project only, and nothing runs until you build. They decide which changes are kept, so a project with no checks
 needs at least one first.
 
-Clone and New Astro project download code, so the dialog first shows you the exact command and runs it only after
-you choose **Clone project** or **Create project**. The app never lists folders on your disk.
+Clone and New project (except Blank) download code, so the dialog first shows you the exact command and runs it only
+after you choose **Clone project** or **Create project**. The app never lists folders on your disk: **Browse…** opens
+your system's own dialog, and only the folder you choose comes back. A paired phone cannot add projects.
 
 ![The Add a project dialog: Link a folder, Clone from Git (selected) and New Astro site; for the clone, the exact git command it would run, and Cancel or Clone project](../../../assets/media/app-projects.png)
 

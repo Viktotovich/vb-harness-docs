@@ -29,7 +29,8 @@ one click shows it in your browser. Setup takes about 30 minutes, once.
    installing it, from the official source: winget on Windows, Apple's Command Line Tools and
    [Homebrew](https://brew.sh/) on a Mac. If it can't install one, it opens the official download page. Then the
    app opens in your browser. Keep that small window open while you use the app; closing it stops VB Harness.
-6. **In the app:** **Models** finds LM Studio, choose **Use**. Then **Add project → New Astro site**, switch the text
+6. **In the app:** **Models** finds LM Studio, choose **Use** (or the one-click **Use <model>** on the start page).
+   Then **Add project → New project → Astro**, switch the text
    box to **Build**, describe your website ("a page for my bakery with opening hours and a menu…") and choose
    **Start build**. When it's done, **Preview** shows your site.
 

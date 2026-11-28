@@ -36,7 +36,9 @@ everywhere else, a profile names the environment variable that holds its key.
 | Alt+M | Switch the text box between Chat and Build |
 | Alt+S | Open Settings, or go back from Settings |
 | / | Go to the text box (when you are not already typing) |
-| Ctrl+Enter | Send; Enter alone adds a line |
+| Enter | Send (Shift+Enter adds a line); with **Ctrl+Enter sends** chosen in Settings, Enter adds a line |
+| Ctrl+Enter | Send, always |
+| `/compact` + Enter | In Chat: sum up the earlier turns to free context |
 | Esc | Close a dialog, the chat menu or the report |
 
 On macOS, Alt is the Option key, and ⌘+Enter also sends. New chat is Alt+N because Ctrl+Shift+N belongs to the
