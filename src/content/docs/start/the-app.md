@@ -14,7 +14,13 @@ ruby exe/harness
 This starts the local app on `http://127.0.0.1:4567/` and, on first start, opens your browser on the start page.
 The sidebar lists your chats, newest first; a chat that started a build shows its state there (**Building**,
 **Needs you**, **Failed**, **Stopped** or ✓), so a waiting build is easy to spot. The model in use and whether it is
-working sit at the bottom of the sidebar, next to **Settings**.
+working sit at the bottom of the sidebar, next to **Settings**. The sidebar folds away with its toggle (the app
+remembers your choice), and on a phone the layout stacks.
+
+Once a model is connected, the home screen puts the text box first, with starter chips (**Try 20s demo**, **New
+project**, **Link a folder**). The bar under the text box holds the **model picker** and the **Build Speed** control
+(**Quick**, **Balanced** or **Careful**: drag or click; it is the same [mode](/guides/configuration/) as in Settings, set per
+build). The top bar shows how full the chat's context is, as `used / total ctx`.
 
 ![The start page: connect a model (done), add a project (done) and describe what to build, plus a card to watch a 20-second demo build](../../../assets/media/app-home.png)
 
@@ -23,13 +29,21 @@ working sit at the bottom of the sidebar, next to **Settings**.
    enter its OpenAI-compatible URL under **Another server** and, if it needs a key, the *name* of the environment
    variable that holds the key (never the key itself). Choose **Use** on a model: the harness probes it and shows
    what it found as plain labels, for example "48K context · JSON mode: yes · tools: yes · thinking can be turned
-   off". **Plan & review** on any model makes it the model the planner, reviewer and verifier use, even on the same
+   off". The text box unlocks as soon as you choose **Use**; the measuring finishes in the background.
+   **Scan again** looks for local servers again without reloading the page, and **Check localhost:8080** looks for a
+   server on that one port. Embedding models are left out of the list, since they cannot chat.
+
+   **LM Studio and your RAM:** loading a model in LM Studio first unloads the ones already loaded, so two models never
+   fill your memory at once, and **Unload all (free RAM)** frees it in one click.
+
+   **Plan & review** on any model makes it the model the planner, reviewer and verifier use, even on the same
    server as the first. **Settings → How runs work** picks the [mode](/guides/configuration/) (Careful, Balanced or Quick)
    and the way of working (Pipeline or Agent).
 
    ![Settings → Models: the model in use with its probed abilities as labels and the planning-and-review picker; below, LM Studio and Ollama (not installed on this machine) with links to get one](../../../assets/media/app-connect-a-model.png)
 2. **Chat.** Chat mode is a planning conversation: work out what to build, compare approaches, sketch the steps.
-   Ctrl+Enter (⌘+Enter on macOS) sends; Enter adds a line. Replies stream. When the model thinks first, you see
+   Enter sends and Shift+Enter adds a line; Ctrl+Enter (⌘+Enter on macOS) always sends too. If you would rather Enter
+   add a line, choose **Ctrl+Enter sends** in **Settings → How runs work**. Replies stream. When the model thinks first, you see
    **Thinking… 4s** with its latest line of thought as it works; afterwards it folds into **Thought for 12s** above
    the reply, and a click opens the whole thought process so you can judge how it got there. Chat changes no files. **Use as build request** under a reply copies it into the text box in
    Build mode, for you to edit and send: nothing starts until you do.
@@ -38,7 +52,15 @@ working sit at the bottom of the sidebar, next to **Settings**.
    read and search the files git tracks, and nothing else. Untracked files and files that look like secrets stay out of
    its reach, it changes nothing, and what it looked at is listed above the reply. What it reads goes to your model
    server, so it starts at **Reads no project**. A Figma link you type is opened for you with your `FIGMA_TOKEN`. With a
-   model that sees images, **Picture** (or paste) adds a screenshot to your message. The harness measures both abilities.
+   model that sees images, **Picture** (or paste) adds a screenshot to your message. The harness measures both
+   abilities; with a text-only model, **Picture** stays visible but muted, and its tooltip says why.
+
+   **A long chat** fills the model's context; the `used / total ctx` meter in the top bar shows how much. To make room,
+   click the meter, choose **Compact chat** in the chat's **…** menu, or type `/compact`: the earlier turns are
+   summed up in a short summary, which the model gets instead of them, and the chat goes on.
+
+   **When a local model fails** (not reachable, too slow, or out of context or thinking room), the error offers
+   **Open Models** and **Retry in Quick mode**, in Chat and on a failed build card.
 
    ![A planning chat: asked about a Badge component for an Astro site, the local model thought for 7 seconds (folded under "Thought for 7s") and replies with an approach and a sketch of the component; under the reply, Use as build request](../../../assets/media/app-chat.png)
 3. **Build.** Switch the text box to **Build**, pick a project (or **Add project**), describe the feature, and choose
@@ -67,7 +89,8 @@ The app only listens on `127.0.0.1`, refuses other host names, and needs a per-s
 **Settings → Appearance** chooses the look: **System** (follows your computer's light or dark setting), **Dark** or
 **Light**. Each look has a few colour presets, and you can pick your own colours for the background, cards, text,
 accent and the three status colours. The app shows the text contrast as you go and warns when it gets hard to read.
-Only colours change; the font and layout stay the same. The choice is saved in `appearance.json` next to
+Only colours change; the fonts and layout stay the same. The fonts (Inter for text, Newsreader for headings) ship
+with the harness, so the app loads nothing from the internet. The choice is saved in `appearance.json` next to
 `config.json`.
 
 ![Settings → Appearance: System, Dark or Light, colour presets for the dark look, and a colour picker for each of the seven colours with a text contrast check](../../../assets/media/app-appearance.png)

@@ -1068,3 +1068,104 @@ for an hour.
 - **A task that only inspects is folded in.** Two field runs lost every replan to a first task that changed no files.
   When another task writes, the inspection's reading and intent move into the task that depends on it (or the next one
   that writes), and dependencies on it pass through. A plan where nothing writes is still refused.
+
+## Provider buttons get a plain, filtered environment (0.1.78)
+
+Every provider button in the app (Ollama list and pull, LM Studio load) answered 500 with "env: expected hash, got
+Object": the app kept Ruby's `ENV`, which is not a Hash, and handed it to `Exec`. The tests gave the app a plain Hash,
+so they never saw it.
+
+- **The app keeps a plain copy.** `UI::App` turns what it is given into a Hash once, so every later call gets one.
+- **A provider tool gets the gates' environment.** It used to get the whole environment, keys included. It now gets the
+  same base as gates (I5) plus its own `OLLAMA_*` / `LMS_*` settings, and nothing that looks like a key or token (I12).
+
+## Easier local-model onboarding, prompt bar polish, and lattice loader (0.1.79)
+
+- **Switched models are probed under their own id.** When a chat switched to another model on the same profile,
+  `UI::Conversation#run` still probed the profile's default model for context size, tool budget, and thinking control;
+  if the default model had been unloaded, chat failed. It now probes `profile.with(model: model)`.
+- **LM Studio `load` and `ls` work cleanly for beginners.** `lms load` now passes `-y` so it does not stall waiting
+  for confirmation when multiple variants exist, and `lms_models` skips `"type": "embedding"` entries. In Settings →
+  Models, "Show downloaded models" renders clean model rows instead of raw JSON, and "Scan again" re-checks local
+  servers without a page reload. The Welcome screen offers a one-click "Use <model>" button when a local server is
+  already running with a loaded model.
+- **Prompt bar and lattice loader.** The composer keeps its `16px` radius with a compact auto-growing input, armed
+  send state, and a vanilla SVG arrow-to-stop morph while streaming. Loading stages (waiting/thinking in Chat, active
+  build stage in `.nowbar`, scanning/probing models, setup checks, and preview startup) use a zero-dependency 3×3
+  orbit lattice loader with live stopwatch and done/error marks, respecting `prefers-reduced-motion`.
+
+## Under-30s first prompt and non-invasive local server connect (0.1.80)
+
+- **Instant connect with background probing.** `POST /api/providers/use` accepts `"async": true`, writes `config.json`
+  and unlocks the prompt bar immediately, then probes model capabilities in a background thread exposed via
+  `GET /api/probe` and `GET /api/state`. Synchronous callers keep the existing response shape.
+- **Explicit local `:8080` button, never an unsolicited scan.** Users running `llama-server` or another OpenAI-compatible
+  server on `127.0.0.1:8080` get a one-click **Check localhost:8080** button on Welcome and in Settings → Models; no
+  extra port is probed unless clicked.
+- **One-click LM Studio start & load.** When LM Studio's CLI is installed and the server is stopped, Welcome offers
+  **Start LM Studio & load** to start the server, pick the first downloaded chat model, load it, and connect.
+- **Prompt-first landing and `Enter` to send.** Once a model is connected, the home view focuses the prompt bar with
+  quick starter chips (Demo, New project, Link a folder). `Enter` sends (`Shift+Enter` for a new line), with a setting
+  in Settings → How runs work for anyone who prefers `Ctrl+Enter`.
+
+## Multi-stack projects, native folder picker, and zero-friction linking (0.1.81)
+
+- **Native OS Browse… button.** `POST /api/projects/pick` opens the host OS's native folder picker via `Harness::Exec`
+  (Windows Forms `FolderBrowserDialog`, macOS `osascript`, Linux `zenity`), returning the chosen path without the web
+  app browsing the disk (I3, I15). LAN devices cannot call `/api/projects/*`.
+- **Next.js and Vite as first-class stacks alongside Astro.** `config.example.json` ships built-in `nextjs` and `vite`
+  stacks with live `preview` commands, gates, `fixHints`, and `reviewNotes`. `Gates::Suggest` also populates `preview`
+  when a Node project defines a `dev` script.
+- **Starter templates, auto-checks on Link, and one-click `git init`.** New projects offer Astro, Next.js, Vite +
+  React, or a zero-download Blank HTML/JS starter. Linking a folder with suggested checks can enable them in one step,
+  and non-git folders offer a confirmed **Initialize Git & link** action.
+
+## Inline prompt bar controls and local-model error recovery (0.1.82)
+
+- **Inline Model and Build Speed/Carefulness controls.** Moved the model picker into the prompt bar toolbar and added
+  a floating 3-step Build Speed popover (**Quick / Balanced / Careful**) right in the prompt bar so users can trade
+  speed vs. thoroughness per build without leaving the chat. `GET /api/state` now includes `mode`.
+- **One-click recovery on local-model errors.** When a local model is unreachable, times out, or hits context/thinking
+  limits, Chat errors and failed build cards offer direct **Open Models** or **Retry in Quick mode** actions.
+
+## Visual hierarchy, Newsreader display typography, collapsible sidebar, and mobile polish (0.1.83)
+
+- **Complementary typography (self-hosted, zero CDN).** Bundled the OFL variable `Newsreader` font locally for hero
+  and build-outcome headlines, paired with `Inter` for UI/body (`14.5px / 1.62`) and monospace for technical data.
+- **Balanced proportions and whitespace.** Narrowed the desktop sidebar from `370px` to `264px` and made it
+  collapsible (`localStorage` persisted), widened conversation rhythm, softened inner build-card borders, and added a
+  subtle theme-adaptive ambient glow behind hero headings.
+- **Mobile-first refinements.** Added `env(safe-area-inset-bottom)` composer padding, `36px` touch targets for prompt
+  bar pills, viewport-safe Effort popover positioning, and full-width stacked starter chips on narrow phones.
+
+## Prompt bar pill clipping and LM Studio RAM protection (0.1.84)
+
+- **Inline model pill no longer overflows.** Added `overflow: hidden` and flex ellipsis clipping on `.pb-pick` and
+  `.pb-pick.model-chip select` so long `provider · model` labels never overlap the adjacent Build Speed pill.
+- **Unload before loading in LM Studio.** Added `unload_all` (`lms unload --all`) to `Providers::Actions::LIST`, an
+  **Unload all (free RAM)** button in Settings → Models, and automatic unloading before loading a new model so users
+  do not accidentally stack multiple models in RAM.
+- **Smooth Effort slider drag & snap.** The Build Speed slider tracks pointer movement continuously without rebuilding
+  the DOM mid-drag, then smoothly snaps to the nearest detent (`Quick` / `Balanced` / `Careful`) on release.
+- **Visible image support & live context meter.** The `+ Picture` button stays visible in Chat mode (muted with an
+  explanatory tooltip when the current model cannot see images), and `GET /api/context` powers a live `used / total ctx`
+  meter in the top bar.
+
+## On-demand chat compaction (0.1.85)
+
+- **Compact chat (`POST /api/chats/:id/compact`).** Users can compact a conversation on demand by clicking the top-bar
+  `used / total ctx` meter, choosing **Compact chat** in the chat menu, or typing `/compact`. It summarizes prior turns
+  into `chat["summary"]`, appends a quiet note, updates `Conversation#fit` to send the summary instead of compacted
+  turns, and drops the live context meter immediately.
+
+## Figma instance links, per-corner radii, and token status (0.1.86)
+
+- **Component instance node IDs.** `Figma::Link.from` now accepts instance IDs (`I1:2;3:4`) in addition to top-level
+  frame IDs (`1:2`), while keeping `MAX_OUTLINE_CHARS = 5000` to protect small-context local models.
+- **Per-corner radii in outlines.** `Figma::Outline.radius` now emits `rectangleCornerRadii` when `cornerRadius` is
+  absent.
+- **Figma status in Settings → Models.** `GET /api/settings` exposes boolean presence of `figmaTokenEnv` (never the
+  value, I12) so users can see upfront whether Figma links are ready.
+- **Visual Phone (LAN mode) toggle.** Added `POST /api/lan/start` (localhost-only, private IPv4 only, never persisted)
+  and a **Phone (LAN mode)** card in **Settings → How runs work** so users can turn LAN sharing on and off from the UI
+  without restarting from the CLI.

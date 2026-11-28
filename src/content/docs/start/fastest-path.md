@@ -19,15 +19,20 @@ ruby exe/harness
 The app opens in your browser on a start page with three steps: connect a model, add a project, describe what to
 build. To see a whole build before setting anything up, choose **Try the demo** there (or run
 `ruby exe/harness demo`): a scripted model builds a tiny sample project, with a failed check, its fix and a review,
-in under a minute. Then **Connect** opens **Settings → Models**, where you choose **Use** on a model. Switch the text
-box to **Build**, pick your project, describe the feature, and choose **Start build**. If the project is not set up
+in under a minute. If LM Studio or Ollama is already running with a model loaded, the start page offers
+**Use <model>**: one click and the text box is ready, while the harness measures the model in the background. With
+LM Studio installed but stopped, **Start LM Studio & load** starts it, loads your first downloaded chat model and
+connects. A `llama-server` (or any OpenAI-compatible server) on port 8080 is one click on **Check localhost:8080**;
+no other port is ever scanned unless you ask. Otherwise **Connect** opens **Settings → Models**, where you choose
+**Use** on a model. Switch the text box to **Build**, pick your project, describe the feature, and choose **Start build**. If the project is not set up
 yet (dependencies not installed, a generated folder missing, a package its checks need), a card in the chat, just
 above the text box, says so and offers a **Fix** button: it shows the exact command in the card, runs it after you
 confirm, shows its output there, and you build. The one
 thing it leaves to you is uncommitted changes: commit or stash them. **Preview** next to the project runs its dev
 server (for Astro, `astro dev`) on `127.0.0.1` and opens it; a finished build has a Preview of what it made.
 
-> **📱 New: use the harness from your phone.** `ruby exe/harness ui --lan` lets a phone on your home network chat,
+> **📱 Use the harness from your phone.** **Settings → How runs work → Phone (LAN mode)** (or
+> `ruby exe/harness ui --lan`) lets a phone on your home network chat,
 > start builds, answer the planner and watch progress, while your computer does the work. Read
 > [Use it from your phone (LAN mode)](/guides/phone/) first: it is off by default, needs a pairing
 > code, and is for trusted networks only.

@@ -1,6 +1,6 @@
 ---
 title: "Use it from your phone (LAN mode)"
-description: "The terminal prints an address such as http://192.168.1.20:4567/ and a 6-digit code; the app on the computer shows the same in a banner at the top."
+description: "Turn it on in the app: Settings → How runs work → Phone (LAN mode), Use from your phone."
 sidebar:
   order: 9
 ---
@@ -10,19 +10,23 @@ sidebar:
 > **Off by default. Only on a network you trust.** LAN mode opens the app to other devices on your local network.
 > Read the precautions below before you turn it on.
 
+Turn it on in the app: **Settings → How runs work → Phone (LAN mode)**, **Use from your phone**. Or start the app
+with it:
+
 ```bash
 ruby exe/harness ui --lan                # your computer's private address, found for you
 ruby exe/harness ui --lan 192.168.1.20   # or name it
 ```
 
-The terminal prints an address such as `http://192.168.1.20:4567/` and a 6-digit code; the app on the computer shows
-the same in a banner at the top. Open the address on your phone, type the code, and the phone gets the full app: chat,
+The card in Settings (and the terminal, with `--lan`) shows an address such as `http://192.168.1.20:4567/` and a
+6-digit code, with **New code** and **Stop sharing**; the app on the computer also shows them in a banner at the top. Open the address on your phone, type the code, and the phone gets the full app: chat,
 start builds, answer the planner's questions, send the agent notes, stop and resume, read reports. The app is laid out
 for phones.
 
 What protects it:
 
-- **Off unless you ask, every time.** Only `--lan` turns it on, for that run of the app. It is never saved.
+- **Off unless you ask, every time.** Only the Settings card or `--lan` turns it on, for that run of the app. It is
+  never saved, and only the computer itself (`127.0.0.1`) can turn it on or off: a phone cannot.
 - **Private addresses only.** It listens on a `10.x`, `172.16–31.x` or `192.168.x` address, never on every interface
   (`0.0.0.0`) and never on a public address. The app on `127.0.0.1` stays as it is.
 - **Pairing.** A device sees nothing but the pairing page until it types the code. A code pairs one device, expires
@@ -42,7 +46,7 @@ Precautions:
   messages, the code the model writes and the session cookie. That is why trusted networks only.
 - **Never forward the port** on your router or expose it to the internet, and do not put it behind a public tunnel.
 - **Allow it on private networks only** if your firewall asks (on Windows: Private, not Public).
-- **Stop sharing when you are done**: the banner's **Stop sharing**, or Ctrl+C in the terminal.
+- **Stop sharing when you are done**: **Stop sharing** in the banner or the Settings card, or Ctrl+C in the terminal.
 - **A paired phone can start builds**, and builds run your project's own checks (its commands) on your computer.
   Pair only devices you own.
 

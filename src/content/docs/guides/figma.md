@@ -13,13 +13,14 @@ Paste a link to a Figma frame into your request, and the run builds from that de
 Add a pricing section to the home page, matching https://www.figma.com/design/FILE/Name?node-id=1-2
 ```
 
-1. In Figma, select the frame and use **Copy link**. A link to a whole file is refused, because it doesn't say what to
-   build.
+1. In Figma, select the frame (or a component instance inside it) and use **Copy link**. A link to a whole file is
+   refused, because it doesn't say what to build.
 2. Create a Figma personal access token with read access to file content, and put it in the `FIGMA_TOKEN` env var. To
-   use another variable, set `"figmaTokenEnv"` in `config.json`.
+   use another variable, set `"figmaTokenEnv"` in `config.json`. **Settings → Models** shows whether that variable is
+   set, so you know before you build whether Figma links will work. It shows only connected or not, never the token.
 
 When the run starts, the harness reads each linked frame once and adds it to the run's `request.md` as a short outline:
-structure, sizes, spacing, colours, type and wording. Pipeline and agent modes both use it, so the model needs no image
+structure, sizes, spacing, colours, corner radii (each corner on its own when they differ), type and wording. Pipeline and agent modes both use it, so the model needs no image
 support and no Figma tools. A design that can't be read stops the run before any model is called, and the run shows the reason.
 
 **Limits:** the outline is text, so images and icons appear only as named placeholders, and it stops at 5,000
