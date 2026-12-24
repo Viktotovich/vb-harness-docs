@@ -16,6 +16,7 @@ harness status                                 # the newest run: tasks, current 
 harness status RUN_ID --watch                  # refresh every second until it stops
 harness answer RUN_ID                          # answer the planner's blocking questions
 harness steer RUN_ID "a note"                  # steer a running agent-mode run, or answer its question
+harness taskmaster                             # your Taskmaster page for other AI sessions: read it, ask for changes
 harness resume RUN_ID                          # continue after a stop, a crash or new answers
 harness report RUN_ID                          # (re)write runs/RUN_ID/report.md and print its path
 harness eval --config config.json              # score the eval tasks under one or more profile mappings
