@@ -27,8 +27,11 @@ const PAGES = [
   { slug: "start/the-app", title: "Quick start: the app", sections: ["Quick start: the app"] },
   { slug: "start/the-command-line", title: "Quick start: the command line", sections: ["Quick start: the command line"] },
   { slug: "guides/projects", title: "Projects and workspaces", sections: ["Projects and workspaces"] },
+  { slug: "guides/assistants", title: "Assistants: Claude, GPT, Gemini and OpenCode", sections: ["Assistants: Claude, GPT, Gemini and OpenCode"] },
+  { slug: "guides/skills-and-tools", title: "Skills, tool servers and long chats", sections: ["Skills, tool servers and long chats"] },
+  { slug: "guides/progress", title: "Points, levels and milestones", sections: ["Points, levels and milestones"] },
   { slug: "guides/help-and-shortcuts", title: "Help, settings and shortcuts", sections: ["Help, settings and shortcuts"] },
-  { slug: "guides/phone", title: "Use it from your phone (LAN mode)", sections: ["Use it from your phone (LAN mode)"] },
+  { slug: "guides/phone", title: "Use it on your phone", sections: ["Use it from your phone (LAN mode)", "Run it on an Android phone"] },
   { slug: "guides/understanding-a-run", title: "Understanding a run", sections: ["Understanding a run"] },
   { slug: "guides/figma", title: "Building from a Figma design", sections: ["Building from a Figma design"] },
   { slug: "guides/configuration", title: "Configuration", sections: ["Configuration"] },
@@ -38,7 +41,7 @@ const PAGES = [
   { slug: "concepts/safety-model", title: "Safety model", sections: ["Safety model"] },
   { slug: "concepts/evaluation", title: "Evaluation", sections: ["Evaluation"] },
   { slug: "concepts/limitations", title: "Limitations", sections: ["Limitations"] },
-  { slug: "concepts/why-ruby", title: "Why Ruby", sections: ["Why Ruby"] },
+  { slug: "concepts/why-typescript", title: "Why TypeScript", sections: ["Why TypeScript"] },
   { slug: "project/development", title: "Development and license", sections: ["Development", "License"] },
   { slug: "project/disclaimer", title: "Disclaimer", sections: ["Disclaimer"] }
 ];
@@ -49,7 +52,7 @@ const FILES = [
 // Sections that only make sense in the README itself.
 const SKIP = ["Contents", "Cookbook: an Astro landing page"];
 // Videos are served as they are; everything else goes through Astro's image pipeline.
-const AS_IS = /\.(mp4|webm|webp)$/;
+const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$/;
 
 const githubSlug = (s) => s.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 
@@ -122,6 +125,7 @@ function copyTree(from, to, filter) {
 }
 
 // --- run
+for (const old of ["concepts/why-ruby"]) rmSync(join(docs, `${old}.md`), { force: true }); // pages that were renamed
 const readme = readFileSync(join(harness, "README.md"), "utf8");
 const bySection = new Map(sections(readme).filter((s) => !SKIP.includes(s.title)).map((s) => [s.title, s.body]));
 PAGES.forEach((p, i) => {
