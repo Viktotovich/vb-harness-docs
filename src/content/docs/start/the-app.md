@@ -53,6 +53,10 @@ switched to **Build**, for you to edit and send: nothing starts until you do.
 
 ![A chat: a question about a menu, two assistants asked for help, and the answer (sample data)](../../../assets/media/app-chat.png)
 
+**Already have chats somewhere else?** **Settings → Import chats** brings over the sessions Claude Code and Codex keep on this
+computer with one click, and the export files of Claude, ChatGPT and Gemini. Importing again adds only what is new, and
+everything stays on your computer.
+
 ### 3. Build
 
 Say what you want with the text box on **Build**. Without a project, the app makes a plain HTML one, named after what you
