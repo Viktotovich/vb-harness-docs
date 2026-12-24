@@ -10,7 +10,7 @@ head:
   - tag: script
     attrs:
       type: application/ld+json
-    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VB Harness","alternateName":["vb-harness","VB-Harness","vb-harness-for-agentic-building"],"description":"VB Harness is an engineering harness that makes local coding agents accountable: small tasks, your project''s own checks on every change, and an evidence-gated review. Open source, by V and Bruno LLC.","url":"https://vb-harness.vandbruno.net/","image":"https://vb-harness.vandbruno.net/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Viktotovich/vb-harness-for-agentic-building","sameAs":["https://github.com/Viktotovich/vb-harness-for-agentic-building"],"author":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"},"publisher":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"}}'
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VB Harness","alternateName":["vb-harness","VB-Harness","vb-harness-for-agentic-building"],"description":"VB Harness is an engineering harness that makes local coding agents accountable: small tasks, your project''s own checks on every change, and an evidence-gated review. Open source, by V and Bruno LLC.","url":"https://vb-harness.vandbruno.net/","image":"https://vb-harness.vandbruno.net/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","license":"https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Viktotovich/vb-harness-for-agentic-building","sameAs":["https://github.com/Viktotovich/vb-harness-for-agentic-building"],"author":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"},"publisher":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"}}'
 hero:
   title: VB Harness
   tagline: "Proof-first coding with local models. Models write code; your project's own checks decide whether it survives. VB Harness breaks a request into small tasks, has your model write each one in an isolated copy, and keeps a change only when your checks pass and an independent review can't prove it wrong."
@@ -32,9 +32,9 @@ hero:
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-<video class="vb-video" src="/media/recording.mp4" poster="/media/recording-poster.webp" controls autoplay muted loop playsinline preload="metadata" aria-label="A screen recording of a build in the app, sped up and labelled: a request for a one-page bakery site, the plan of four tasks, each task written on its own branch and passing the type check, the review dropping unproven claims, the finished card, the report in plain words with one commit per task, and the preview of the plain page that was built"></video>
+![The app in version 1.0: a finished build in the chat, and the changed lines of each file beside it](../../assets/media/app-changes.png)
 
-*A 41-minute build by a local 9B model, sped up to 85 s.*
+*Version 1.0: a finished build, and the lines it changed. A desktop app, or a page in your browser.*
 
 ## Built around the weak spots of local models
 
@@ -57,12 +57,20 @@ import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
   </Card>
 </CardGrid>
 
-AstroJS is the first supported stack. Any OpenAI-compatible endpoint works: LM Studio, Ollama, llama.cpp's server,
-vLLM, or a hosted API. The harness is Ruby with zero gems, and Apache-2.0.
+## Watch a real build
+
+<video class="vb-video" src="/media/recording.mp4" poster="/media/recording-poster.png" controls muted loop playsinline preload="metadata" aria-label="A screen recording of a build in the app, sped up and labelled: a request for a one-page bakery site, the plan of four tasks, each task written on its own branch and passing the type check, the review dropping unproven claims, the finished card, the report in plain words with one commit per task, and the preview of the plain page that was built"></video>
+
+*A 41-minute build by a local 9B model, sped up. Recorded with version 0.1, before the new look.*
+
+## What it works with
+
+AstroJS, Next.js and Vite are ready to use, and other projects bring their own checks. Any OpenAI-compatible endpoint works: LM Studio, Ollama, llama.cpp's server,
+vLLM, or a hosted API. The harness needs only Node.js and git.
 
 <CardGrid>
   <LinkCard title="Fastest path" href="/start/fastest-path/" description="Three commands and a few clicks to a first build." />
-  <LinkCard title="Install" href="/start/install/" description="Ruby 3.3, git, and a model server." />
+  <LinkCard title="Install" href="/start/install/" description="Node.js, git, and a model server." />
   <LinkCard title="Cookbook: an Astro landing page" href="/cookbook/astro-landing-page/" description="From an empty folder to a merged branch with a local 16K model, every decision explained." />
   <LinkCard title="How it works" href="/start/how-it-works/" description="Intake, planning, the task loop, integration and the final review." />
   <LinkCard title="Need help?" href="/need-help/" description="Custom setups, private stacks and fine-tunes." />

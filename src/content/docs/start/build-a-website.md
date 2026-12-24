@@ -10,10 +10,6 @@ sidebar:
 You don't need to write code: you describe the website in plain words, a model on your own computer builds it, and
 one click shows it in your browser. Setup takes about 30 minutes, once.
 
-[![A screen recording of a first run on Windows, sped up and labelled: VB Harness is downloaded from GitHub as a ZIP, Smart App Control blocks the double-clicked start file, a terminal in the folder starts the app with ruby exe\harness and the browser opens on it, a local model is connected by its address, a new Astro site is added, a request for a bakery welcome page is typed, the type check and site build pass, and the card reads Built 1 of 1 part, saved on its own branch, followed by the plain page it built](/media/first-run-preview.webp)](/media/first-run.mp4)
-
-*A first run on Windows, from download to a change ready to merge, sped up to 68 s.*
-
 1. **Install LM Studio** from [lmstudio.ai](https://lmstudio.ai/). It runs AI models on your computer.
    Pick a video for the next two steps: a [quick LM Studio setup](https://www.youtube.com/watch?v=396Xg5ZSL80), or
    [Web Dev Simplified's friendly intro to running AI locally](https://www.youtube.com/watch?v=UngVdAsQEiU).
@@ -24,26 +20,25 @@ one click shows it in your browser. Setup takes about 30 minutes, once.
 4. **Download VB Harness:** on GitHub, **Code → Download ZIP**, and unzip it (on Windows, right-click the ZIP →
    **Extract All…**; on a Mac, double-click it).
 5. **Double-click Start VB Harness** in the unzipped folder: `Start VB Harness.bat` on Windows,
-   `Start VB Harness.command` on a Mac. A small window checks for the three free tools VB Harness needs (Ruby,
-   Git, and Node.js for the website itself). For each one that is missing it says what it is for and asks before
-   installing it, from the official source: winget on Windows, Apple's Command Line Tools and
-   [Homebrew](https://brew.sh/) on a Mac. If it can't install one, it opens the official download page. Then the
-   app opens in your browser. Keep that small window open while you use the app; closing it stops VB Harness.
-6. **In the app:** **Models** finds LM Studio, choose **Use** (or the one-click **Use <model>** on the start page).
-   Then **Add project → New project → Astro**, switch the text
-   box to **Build**, describe your website ("a page for my bakery with opening hours and a menu…") and choose
-   **Start build**. When it's done, **Preview** shows your site.
+   `Start VB Harness.command` on a Mac. A small window checks for the two free tools VB Harness needs, Node.js and
+   Git. If one is missing it says what it is for and asks before installing it, from the official source: winget on
+   Windows, Apple's Command Line Tools and [Homebrew](https://brew.sh/) on a Mac. If it can't install one, it opens
+   the official download page. The first start also downloads the app window (about 120 MB, once). Then VB Harness opens
+   in a window of its own. Closing that window stops it; if a build is running, it asks first.
+6. **In the app:** choose **Use** next to your model. Switch the text box to **Build**, then **Add a project → New project →
+   Astro**, and describe your website ("a page for my bakery with opening hours and a
+   menu…"). When it's done, **Preview** shows your site, and **Review changes** shows the code.
 
-If something is missing, the app says what and usually offers a **Fix** button. Local models make mistakes, so look
-over the result before you publish it.
+If something is missing, the app says what and usually offers a button that fixes it. Local models make mistakes, so
+look over the result before you publish it.
 
 **If your computer warns you about the start file.** It came from the internet, so your computer asks before
 running it. That is normal; the steps below are the system's own way to say yes, and nothing is switched off.
 
 - **Windows:** if a blue box says *Windows protected your PC*, choose **More info → Run anyway**. When an installer
   asks *Do you want to allow this app to make changes to your device?*, choose **Yes**. If Smart App Control blocks
-  the file and offers no way to run it, use the manual steps below instead; Smart App Control can also block Ruby
-  itself on some computers.
+  the file and offers no way to run it, start VB Harness from a terminal instead, as described below: Node.js and Git
+  are signed programs, so nothing unsigned has to run.
 - **Mac:** if it says it can't verify the file is free of malware, choose **Done**, then open **System Settings →
   Privacy & Security**, scroll down and choose **Open Anyway** next to "Start VB Harness.command" (on older macOS,
   right-click the file and choose **Open**). If Terminal asks to access your Downloads or Desktop folder, choose
@@ -51,6 +46,5 @@ running it. That is normal; the steps below are the system's own way to say yes,
 - **After installing a tool,** the window may ask you to close it and double-click Start VB Harness again, so the
   computer picks up the new tool.
 
-**Prefer a terminal, or on Linux?** Install [Ruby 3.3+](https://www.ruby-lang.org/en/documentation/installation/)
-(on Windows, [RubyInstaller](https://rubyinstaller.org/)), [Git](https://git-scm.com/downloads) and
-[Node.js](https://nodejs.org/) yourself, open a terminal in the unzipped folder and type `ruby exe/harness`.
+**Prefer a terminal, or on Linux?** Install [Node.js](https://nodejs.org/) 22.18 or newer and
+[Git](https://git-scm.com/downloads) yourself, open a terminal in the unzipped folder and type `npm start`.

@@ -1,34 +1,36 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* Copyright 2026 V and Bruno LLC */
-/* The harness app's palette (lib/harness/ui/public/app.css) mapped onto Starlight. Dark only. */
+/* The harness app's palette (src/ui/public/app.css, the dark Original set) mapped onto Starlight. Dark only.
+   As in the app: the blend of the logo marks what to do next, a leaning shape sits behind it, and titles lean like the logo. */
 
 :root,
 :root[data-theme="dark"] {
   /* harness names */
-  --vb-bg: #16151c;
-  --vb-bg-sidebar: #131218;
-  --vb-surface: #1d1c25;
-  --vb-surface-hover: #25232f;
-  --vb-border: #2e2c39;
-  --vb-accent: #9a8cf2;
-  --vb-accent-hover: #ab9ff5;
-  --vb-accent-soft: #b9aef8;
-  --vb-tint: #2a2640;
-  --vb-on-accent: #16151c;
-  --vb-text: #e8e6f0;
-  --vb-muted: #a6a3b6;
-  --vb-success: #86c9a8;
-  --vb-danger: #e5939b;
+  --vb-bg: #14161a;
+  --vb-bg-sidebar: #0e1013;
+  --vb-surface: #1d2026;
+  --vb-surface-hover: #282c33;
+  --vb-border: #30343c;
+  --vb-accent: #a58bff;
+  --vb-accent-hover: #bda9ff;
+  --vb-accent-soft: #bfaeff;
+  --vb-tint: #282c33;
+  --vb-on-accent: #171717;
+  --vb-text: #f1f2f4;
+  --vb-blend: linear-gradient(115deg, #ff8ac4, #a58bff 52%, #62d6ff);
+  --vb-muted: #a3a3a3;
+  --vb-success: #46c07f;
+  --vb-danger: #f0776c;
 
   /* Starlight */
-  --sl-color-accent-low: #2a2640;
-  --sl-color-accent: var(--vb-accent);
+  --sl-color-accent-low: #2b2350;
+  --sl-color-accent: #7c5cf0;
   --sl-color-accent-high: var(--vb-accent-soft);
   --sl-color-white: var(--vb-text);
-  --sl-color-gray-1: #e2e0ea;
-  --sl-color-gray-2: #c9c6d6;
+  --sl-color-gray-1: #e0e0e0;
+  --sl-color-gray-2: #c7c7c7;
   --sl-color-gray-3: var(--vb-muted);
-  --sl-color-gray-4: #6f6c80;
+  --sl-color-gray-4: #737373;
   --sl-color-gray-5: var(--vb-border);
   --sl-color-gray-6: var(--vb-surface);
   --sl-color-black: var(--vb-bg);
@@ -36,7 +38,7 @@
   --sl-color-bg-sidebar: var(--vb-bg-sidebar);
   --sl-color-hairline: var(--vb-border);
   --sl-color-hairline-light: var(--vb-border);
-  --sl-color-hairline-shade: #0f0e14;
+  --sl-color-hairline-shade: #0d0d0d;
   --sl-color-green: var(--vb-success);
   --sl-color-red: var(--vb-danger);
 
@@ -50,30 +52,38 @@ body { background: var(--vb-bg); }
 
 /* headings: the app's weight and tracking */
 .sl-markdown-content :is(h1, h2, h3, h4),
-h1#_top { font-weight: 600; letter-spacing: -0.01em; }
+h1#_top { font-weight: 700; letter-spacing: -0.02em; }
+h1#_top, .site-title span { display: inline-block; font-weight: 850; letter-spacing: -0.03em; word-spacing: 0.09em; transform: skewX(-20.9deg); }
+.site-title img { height: 1.9rem; width: auto; }
 
-/* links: lavender, like the app */
+/* links: the accent, like the app */
 .sl-markdown-content a:not(:where(.not-content *)) { color: var(--vb-accent-soft); text-underline-offset: 3px; }
 .sl-markdown-content a:not(:where(.not-content *)):hover { color: var(--vb-text); }
 
-/* the active sidebar entry is the app's active chat: a soft lavender tint */
+/* the active sidebar entry is the app's active chat: a soft tint */
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover {
   background: var(--vb-tint);
   color: var(--vb-text);
-  border-radius: 9px;
+  border-radius: 6px;
   font-weight: 500;
 }
-.sidebar-content a { border-radius: 9px; }
+.sidebar-content a { border-radius: 6px; }
 .sidebar-content a:not([aria-current="page"]):hover { background: var(--vb-surface-hover); }
 
-/* buttons: rounded, like the app's */
-.sl-link-button, .action { border-radius: 10px !important; }
-.sl-link-button.primary, .action.primary { background: var(--vb-accent); border-color: var(--vb-accent); color: var(--vb-on-accent); }
-.sl-link-button.primary:hover, .action.primary:hover { background: var(--vb-accent-hover); border-color: var(--vb-accent-hover); }
+/* buttons: like the app's, the shape leans and the words do not */
+.sl-link-button, .action { position: relative; isolation: isolate; border-radius: 6px !important; }
+.sl-link-button.primary, .action.primary { background: none; border-color: transparent; color: var(--vb-bg); font-weight: 700; }
+.sl-link-button.primary:hover, .action.primary:hover { color: var(--vb-bg); }
+.sl-link-button.primary::before, .action.primary::before,
+.sl-link-button.primary::after, .action.primary::after {
+  content: ""; position: absolute; z-index: -1; inset: 2px 0 2px 6px; border-radius: 5px; background: var(--vb-text); transform: skewX(-20.9deg);
+}
+.sl-link-button.primary::after, .action.primary::after { right: auto; width: 9px; border-radius: 5px 0 0 5px; background: var(--vb-blend); }
+.sl-link-button.primary:hover::before, .action.primary:hover::before { background: #fff; }
 
 /* screenshots and diagrams sit on a hairline frame */
-.sl-markdown-content img { border-radius: 10px; border: 1px solid var(--vb-border); }
+.sl-markdown-content img { border-radius: 6px; border: 1px solid var(--vb-border); }
 
 /* tables and inline code on the app's surfaces */
 .sl-markdown-content table { border-radius: 4px; }
@@ -82,7 +92,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.01em; }
 /* the splash page's glow, as in the demo */
 .hero { position: relative; }
 [data-has-hero] .page {
-  background: radial-gradient(ellipse 60% 420px at 50% 0, rgba(154, 140, 242, 0.16), transparent 70%), var(--vb-bg);
+  background: radial-gradient(ellipse 60% 420px at 50% 0, rgba(165, 139, 255, 0.09), transparent 70%), var(--vb-bg);
 }
 
 /* the footer's lead line */
@@ -91,11 +101,11 @@ h1#_top { font-weight: 600; letter-spacing: -0.01em; }
 .vb-lead a:hover { color: var(--vb-text); }
 
 /* the demo video on the home page */
-.vb-video { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--vb-border); display: block; background: var(--vb-bg); }
+.vb-video { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--vb-border); display: block; background: var(--vb-bg); }
 
 /* the phone menu button: the app's square dark button, not a white circle */
 .sl-menu-button {
-  border-radius: 9px !important;
+  border-radius: 6px !important;
   background-color: var(--vb-surface) !important;
   color: var(--vb-text) !important;
   border: 1px solid var(--vb-border) !important;
