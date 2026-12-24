@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, stat
 import { join, dirname, relative, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO_URL = "https://github.com/Viktotovich/vb-harness-for-agentic-building";
+const REPO_URL = "https://github.com/V-and-Bruno/vb-harness-for-agentic-building";
 const harness = process.argv[2];
 if (!harness) { console.error("usage: node scripts/import.mjs <path to vb-harness-for-agentic-building>"); process.exit(1); }
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -52,7 +52,7 @@ const FILES = [
 // Sections that only make sense in the README itself.
 const SKIP = ["Contents", "Cookbook: an Astro landing page"];
 // Videos are served as they are; everything else goes through Astro's image pipeline.
-const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$/;
+const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$|^phone-.*\.png$/;
 
 const githubSlug = (s) => s.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 
@@ -78,6 +78,8 @@ function rewrite(md, sourceDir, pageSlug) {
   // A link around an image ([![alt](poster)](video)) hides its outer target from the pattern below; videos are
   // served as they are, so point those at /media/ first.
   md = md.replace(/\]\((?:\.\.\/)*docs\/media\/([^)\s]+\.(?:mp4|webm))\)/g, "](/media/$1)");
+  // images written as HTML (to set a width) are served as they are too
+  md = md.replace(/<img src="docs\/media\/(phone-[^"]+)"/g, '<img src="/media/$1"');
   return md.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (all, bang, text, href) => {
     if (/^(https?:|mailto:)/.test(href)) return all;
     if (href.startsWith("#")) {

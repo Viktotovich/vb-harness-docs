@@ -17,7 +17,7 @@ sidebar:
 ## Install
 
 ```bash
-git clone https://github.com/Viktotovich/vb-harness-for-agentic-building.git
+git clone https://github.com/V-and-Bruno/vb-harness-for-agentic-building.git
 cd vb-harness-for-agentic-building
 npm start -- --version
 ```

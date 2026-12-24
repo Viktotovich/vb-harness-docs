@@ -16,4 +16,4 @@ harness eval --config config.json --profile-map eval/profile-map.example.json
 
 It prints one table per profile mapping: solved, solved without fix rounds, regressions, findings confirmed, fix
 rounds, tokens and time, plus tokens and time per role. Preparing the starting repository is described in
-[`eval/README.md`](https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/eval/README.md).
+[`eval/README.md`](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/eval/README.md).

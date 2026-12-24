@@ -17,10 +17,14 @@ tools, says which are installed and signed in, and connects one with a click.
 | Gemini | [Gemini CLI](https://geminicli.com/docs/get-started/installation/) | `gemini` | no: the tool does not report them |
 | OpenCode | [OpenCode](https://opencode.ai/docs/) | `opencode auth login` | no: only on its website |
 
-![Settings, Assistants: how much of the 5-hour and 7-day limits is used, the model, and who may ask it](../../../assets/media/app-assistants.png)
+[![Video: a question in a chat, two other AIs asked for help, the chat handed over to Claude, and the 5-hour and 7-day limits (sample data)](/media/recording-preview.webp)](/media/recording.mp4)
+
+![Settings, Assistants: how much of the 5-hour and 7-day limits is used, the model, and who may ask it (sample data)](../../../assets/media/app-assistants.png)
 
 - **Hand a chat over.** Click the model's name and pick another one: it takes over the whole conversation. When a model fails
   or reaches its limit, buttons under the message hand the chat to one that can go on.
+  ![One chat, two models: the first answered with help from two assistants, then the chat was handed to Claude, which wrote the code (sample data)](../../../assets/media/app-hand-over.png)
+
 - **Models can ask each other.** Turn on **Other models may ask it**, and any model in a chat can send a question to that
   assistant, up to four in one reply, all at the same time. It works between all of them, your own models too. In Build,
   models do this with **Agent** on. Every question and answer is shown above the reply.
@@ -33,6 +37,6 @@ You sign in with each tool itself, so the harness never sees a password or key. 
 that let them read and answer, not write. If you pick a project, an assistant reads a copy of its last commit, without
 files that look like secrets. What you send goes to that tool's company, under your plan with them.
 
-Everything the harness knows about a tool is in [`assistants.json`](https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/assistants.json). Claude has been tested with the real tool.
+Everything the harness knows about a tool is in [`assistants.json`](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/assistants.json). Claude has been tested with the real tool.
 GPT, Gemini and OpenCode follow their makers' documentation and were tested with stand-ins only, so please
 [tell us](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/issues) if one does not answer.

@@ -27,7 +27,7 @@ changed while the run was paused. Each line says what to do about it.
 Replies that were discarded and retried with thinking off count too. Rejections show where a model struggles, and
 they are how you compare models.
 
-![The Summary tab beside the chat: what was built in plain words, then the technical details](../../../assets/media/app-report.png)
+![The Summary tab beside the finished build: what was made, what is left and what you need to do](../../../assets/media/app-report.png)
 
 **Findings** in the report are only claims confirmed by a failing test. Everything else the review raised is under
 **Questions**, clearly marked as unconfirmed.

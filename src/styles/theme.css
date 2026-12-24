@@ -55,6 +55,8 @@ body { background: var(--vb-bg); }
 h1#_top { font-weight: 700; letter-spacing: -0.02em; }
 h1#_top, .site-title span { display: inline-block; font-weight: 850; letter-spacing: -0.03em; word-spacing: 0.09em; transform: skewX(-20.9deg); }
 .site-title img { height: 1.9rem; width: auto; }
+/* a slanted title of several lines leans past its box: leave it room on a phone */
+@media (max-width: 30rem) { h1#_top { margin-inline: 1.25rem; max-width: calc(100% - 2.5rem); } }
 
 /* links: the accent, like the app */
 .sl-markdown-content a:not(:where(.not-content *)) { color: var(--vb-accent-soft); text-underline-offset: 3px; }
@@ -87,6 +89,8 @@ h1#_top, .site-title span { display: inline-block; font-weight: 850; letter-spac
 
 /* tables and inline code on the app's surfaces */
 .sl-markdown-content table { border-radius: 4px; }
+/* a wide table scrolls inside itself on a phone, never the whole page */
+@media (max-width: 30rem) { .sl-markdown-content table { max-width: 100%; font-size: var(--sl-text-xs); } }
 .sl-markdown-content :not(pre) > code { background: var(--vb-surface); border: 1px solid var(--vb-border); border-radius: 3px; padding: 0.1em 0.35em; }
 
 /* the splash page's glow, as in the demo */
