@@ -1,6 +1,6 @@
 ---
 title: "VB Harness: proof-first coding with local models"
-description: "VB Harness is an engineering harness that makes local coding agents accountable: small tasks, your project's own checks on every change, and an evidence-gated review. Open source, by V and Bruno LLC."
+description: "VB Harness is a free app where an AI model builds your request in small parts, and your project's own checks decide what is kept. By V and Bruno LLC."
 template: splash
 head:
   # The page title as search results show it, without the site name repeated after it.
@@ -10,19 +10,16 @@ head:
   - tag: script
     attrs:
       type: application/ld+json
-    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VB Harness","alternateName":["vb-harness","VB-Harness","vb-harness-for-agentic-building"],"description":"VB Harness is an engineering harness that makes local coding agents accountable: small tasks, your project''s own checks on every change, and an evidence-gated review. Open source, by V and Bruno LLC.","url":"https://vb-harness.vandbruno.net/","image":"https://vb-harness.vandbruno.net/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","license":"https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Viktotovich/vb-harness-for-agentic-building","sameAs":["https://github.com/Viktotovich/vb-harness-for-agentic-building"],"author":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"},"publisher":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"}}'
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VB Harness","alternateName":["vb-harness","VB-Harness","vb-harness-for-agentic-building"],"description":"VB Harness is a free app where an AI model builds your request in small parts, and your project''s own checks decide what is kept. By V and Bruno LLC.","url":"https://vb-harness.vandbruno.net/","image":"https://vb-harness.vandbruno.net/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","license":"https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/V-and-Bruno/vb-harness-for-agentic-building","sameAs":["https://github.com/V-and-Bruno/vb-harness-for-agentic-building"],"author":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"},"publisher":{"@type":"Organization","name":"V and Bruno LLC","url":"https://vandbruno.net/"}}'
 hero:
   title: VB Harness
-  tagline: "Proof-first coding with local models. Models write code; your project's own checks decide whether it survives. VB Harness breaks a request into small tasks, has your model write each one in an isolated copy, and keeps a change only when your checks pass and an independent review can't prove it wrong."
+  tagline: "Say what you want. An AI model builds it in small parts, and your project's own checks decide what is kept."
   actions:
     - text: Get started
       link: /start/fastest-path/
       icon: right-arrow
-    - text: Read the cookbook
-      link: /cookbook/astro-landing-page/
-      variant: secondary
     - text: GitHub
-      link: https://github.com/Viktotovich/vb-harness-for-agentic-building
+      link: https://github.com/V-and-Bruno/vb-harness-for-agentic-building
       icon: external
       variant: minimal
 ---
@@ -32,46 +29,39 @@ hero:
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-![The app in version 1.0: a finished build in the chat, and the changed lines of each file beside it](../../assets/media/app-changes.png)
+<video class="vb-video" src="/media/intro.mp4" poster="/media/intro-poster.png" controls muted loop playsinline preload="metadata" aria-label="Video: one click on Start, one sentence typed, the app builds a bakery page in checked parts, shows the changed lines and previews the page. No sound."></video>
 
-*Version 1.0: a finished build, and the lines it changed. A desktop app, or a page in your browser.*
+*The real app, with sample data and a scripted stand-in for the model.*
 
-## Built around the weak spots of local models
+## What you get
 
 <CardGrid>
-  <Card title="Small tasks" icon="list-format">
-    A planner splits the request into tasks of at most a few files each, so a 16K context window holds the task,
-    its files and the answer.
+  <Card title="Small parts" icon="list-format">
+    Your request is split into small parts, so that even a small model on your own computer can do each one.
   </Card>
   <Card title="Your own checks" icon="approve-check">
-    Every change is proven by your project's type check, lint, build and tests. A gate that fails at baseline is
-    compared, not blocking.
+    A part is kept only when your project's type check, lint, build and tests pass.
   </Card>
-  <Card title="Evidence-gated review" icon="magnifier">
-    A claim becomes a finding only when a test the harness runs fails because of it. Everything else is a
-    question, clearly marked.
+  <Card title="Proof, not opinions" icon="magnifier">
+    The review calls something a bug only when a test shows it. Everything else is marked as a question.
   </Card>
-  <Card title="Every rejection explained" icon="document">
-    Broken JSON, wrong edits and hallucinated APIs are thrown away and asked again, each with a reason code the
-    report counts.
+  <Card title="Your project is safe" icon="document">
+    The work happens on a separate branch. Nothing changes until you keep it.
   </Card>
 </CardGrid>
 
-## Watch a real build
+## Works with your model
 
-<video class="vb-video" src="/media/recording.mp4" poster="/media/recording-poster.png" controls muted loop playsinline preload="metadata" aria-label="A screen recording of a build in the app, sped up and labelled: a request for a one-page bakery site, the plan of four tasks, each task written on its own branch and passing the type check, the review dropping unproven claims, the finished card, the report in plain words with one commit per task, and the preview of the plain page that was built"></video>
+Any server that speaks the OpenAI way works: LM Studio, Ollama, llama.cpp, vLLM or a hosted API. You can also use a
+Claude, GPT, Gemini or OpenCode plan (GPT, Gemini and OpenCode were tested with stand-ins only). Astro, Next.js and Vite
+projects are ready to use, and other projects bring their own checks.
 
-*A 41-minute build by a local 9B model, sped up. Recorded with version 0.1, before the new look.*
-
-## What it works with
-
-AstroJS, Next.js and Vite are ready to use, and other projects bring their own checks. Any OpenAI-compatible endpoint works: LM Studio, Ollama, llama.cpp's server,
-vLLM, or a hosted API. The harness needs only Node.js and git.
+## Next
 
 <CardGrid>
-  <LinkCard title="Fastest path" href="/start/fastest-path/" description="Three commands and a few clicks to a first build." />
-  <LinkCard title="Install" href="/start/install/" description="Node.js, git, and a model server." />
-  <LinkCard title="Cookbook: an Astro landing page" href="/cookbook/astro-landing-page/" description="From an empty folder to a merged branch with a local 16K model, every decision explained." />
-  <LinkCard title="How it works" href="/start/how-it-works/" description="Intake, planning, the task loop, integration and the final review." />
+  <LinkCard title="Fastest path" href="/start/fastest-path/" description="Get the app running." />
+  <LinkCard title="Never coded?" href="/start/build-a-website/" description="Build your own website, step by step." />
+  <LinkCard title="Cookbook: an Astro landing page" href="/cookbook/astro-landing-page/" description="A real project, from an empty folder to a finished page." />
+  <LinkCard title="How it works" href="/start/how-it-works/" description="What happens between your request and the result." />
   <LinkCard title="Need help?" href="/need-help/" description="Custom setups, private stacks and fine-tunes." />
 </CardGrid>

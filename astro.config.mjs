@@ -4,7 +4,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
-const REPO = "https://github.com/Viktotovich/vb-harness-for-agentic-building";
+const REPO = "https://github.com/V-and-Bruno/vb-harness-for-agentic-building";
 
 export default defineConfig({
   site: "https://vb-harness.vandbruno.net",
@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "VB Harness",
-      description: "VB Harness: proof-first coding with local models. Small tasks, your project's own checks, and an evidence-gated review.",
+      description: "VB Harness: an AI model builds in small parts, and your project's own checks decide what is kept.",
       favicon: "/favicon.png",
       logo: { src: "./src/assets/logo.svg", alt: "" },
       social: [{ icon: "github", label: "GitHub", href: REPO }],
@@ -28,12 +28,12 @@ export default defineConfig({
         styleOverrides: { borderRadius: "6px", borderColor: "#333333", codeBackground: "#1f1f1f", frames: { editorTabBarBackground: "#111111", terminalTitlebarBackground: "#111111" } }
       },
       head: [
-        { tag: "meta", attrs: { name: "theme-color", content: "#171717" } },
+        { tag: "meta", attrs: { name: "theme-color", content: "#14161a" } },
         // The link preview for every page: the app at work, with the name and what it does.
         { tag: "meta", attrs: { property: "og:image", content: "https://vb-harness.vandbruno.net/og.png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-        { tag: "meta", attrs: { property: "og:image:alt", content: "VB Harness: real coding work from a local model. The app building a blog task by task." } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "VB Harness: local models write, your checks decide. The app showing a finished build and its changed lines." } },
         { tag: "meta", attrs: { name: "twitter:image", content: "https://vb-harness.vandbruno.net/og.png" } }
       ],
       sidebar: [

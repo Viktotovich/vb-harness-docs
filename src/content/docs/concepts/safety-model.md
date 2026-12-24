@@ -37,5 +37,5 @@ The harness assumes the model can be wrong or manipulated, and limits what it ca
   (`--lan`, off by default and never saved) adds your computer's private network address only, behind a pairing
   code, and a phone there can never run model-server commands, add projects or change settings.
 
-Each of these has a test in [`test/guardrails.test.ts`](https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/test/guardrails.test.ts). See [SECURITY.md](https://github.com/Viktotovich/vb-harness-for-agentic-building/blob/main/SECURITY.md)
+Each of these has a test in [`test/guardrails.test.ts`](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/test/guardrails.test.ts). See [SECURITY.md](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/SECURITY.md)
 to report a vulnerability.

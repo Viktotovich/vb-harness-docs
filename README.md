@@ -3,7 +3,7 @@
 
 # vb-harness-docs
 
-The documentation site for [vb-harness-for-agentic-building](https://github.com/Viktotovich/vb-harness-for-agentic-building),
+The documentation site for [vb-harness-for-agentic-building](https://github.com/V-and-Bruno/vb-harness-for-agentic-building),
 published at **https://vb-harness.vandbruno.net**. It is an [Astro Starlight](https://starlight.astro.build/) site,
 themed like the harness app: dark, Inter, and the app's violet.
 

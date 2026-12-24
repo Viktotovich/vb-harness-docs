@@ -20,3 +20,5 @@ sidebar:
   choose how full, or turn it off.
 
 Skills and tool servers work in Chat, not in Build.
+
+![Settings, Skills and tools: when a long chat is shortened, tool servers and skills, each with a switch](../../../assets/media/app-skills-and-tools.png)

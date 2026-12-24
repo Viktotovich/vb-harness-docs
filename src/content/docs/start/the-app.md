@@ -10,6 +10,8 @@ sidebar:
 Double-click **Start VB Harness**, or run `harness` to use it in the browser at `http://127.0.0.1:4567/`. The app opens on
 the text box. The first time, it asks you to choose a model.
 
+[![Video: the welcome screen, one click on Start, then the demo build running to the end (sample data)](/media/first-run-preview.webp)](/media/first-run.mp4)
+
 ![The start page: "What should we build?", your progress, and the text box with Chat and Build, and the model](../../../assets/media/app-home.png)
 
 **The screen has three parts.** On the left, your chats, with a mark on
@@ -19,8 +21,11 @@ it wider; **×** closes it.
 
 ### 1. Connect a model
 
-**Settings → Models** lists what runs on this computer. **Use** picks a model; the harness then finds out what it can
+If exactly one model is running when you first open the app, it is connected for you. **Settings → Models** lists what
+runs on this computer. **Use** picks a model; the harness then finds out what it can
 do and shows it in one line, for example "48K context · JSON mode: yes · tools: yes · thinking can be turned off".
+
+![The welcome screen: one Start button, and the model it will use](../../../assets/media/app-welcome.png)
 
 - **LM Studio:** **Start** starts its server, **Load a downloaded model** loads one (after unloading the others, so
   two models never fill your memory at once), and **Free the memory** unloads everything.
@@ -29,7 +34,7 @@ do and shows it in one line, for example "48K context · JSON mode: yes · tools
   variable that holds the key, never the key itself.
 - **Plan with it** next to a second model lets that one plan and review, while the first writes the code.
 
-![Settings, Models: the model in use and what it can do, then the servers found on this computer](../../../assets/media/app-connect-a-model.png)
+![Settings, Models: the model in use, your own plans, and the model servers on this computer](../../../assets/media/app-connect-a-model.png)
 
 ### 2. Chat
 
@@ -46,11 +51,16 @@ switched to **Build**, for you to edit and send: nothing starts until you do.
   [80% full](/guides/skills-and-tools/); `/compact` does it at once, and `/clear` empties the chat.
 - Click the model's name to [hand the chat over](/guides/assistants/) to another one.
 
-![A planning chat: a question about a component, the model's folded thoughts, and its reply with a sketch of the code](../../../assets/media/app-chat.png)
+![A chat: a question about a menu, two assistants asked for help, and the answer (sample data)](../../../assets/media/app-chat.png)
+
+**Already have chats somewhere else?** **Settings → Import chats** brings over the sessions Claude Code and Codex keep on this
+computer with one click, and the export files of Claude, ChatGPT and Gemini. Importing again adds only what is new, and
+everything stays on your computer.
 
 ### 3. Build
 
-Switch the text box to **Build**, pick a project, and say what you want. The card in the chat then says, in plain
+Say what you want with the text box on **Build**. Without a project, the app makes a plain HTML one, named after what you
+asked for; to work on code you have, pick or add a project first. The card in the chat then says, in plain
 words, what is happening ("Writing code", "Running your checks", "Fixing what the checks found") and ticks off each
 part as it is done. If something needs your answer, the card asks it.
 
@@ -60,7 +70,7 @@ reaches your code.
 
 A stopped or failed build says why in one sentence, keeps what was finished, and offers **Continue** or **Try again**.
 
-![A finished build in the chat: its parts ticked off, the files it changed, the button to review them, and the points it earned](../../../assets/media/app-build.png)
+![A finished build: three parts ticked off with their points, the VBH stamp and the Review changes button](../../../assets/media/app-build.png)
 
 ### 4. Look at the changes, and edit them
 
@@ -77,11 +87,13 @@ button for the next step:
 - **Run checks** runs your project's checks again, over everything, including what you edited.
 - **Summary** is the [report](/guides/understanding-a-run/).
 
+![A finished build: the parts ticked off and the VBH stamp in the chat, and beside it every changed line](../../../assets/media/app-changes.png)
+
 All of this happens in the build's separate copy. Your project has none of it until you add it: **Keep changes**
 shows the one command that does (`git merge harness/RUN_ID`), ready to copy. The harness never merges for you. If you
 don't want the result, there is nothing to undo.
 
-![The Files tab: the project's files, and one of them open in the editor](../../../assets/media/app-editor.png)
+![The Files tab: the files of a sample bakery site, with one page open in the editor](../../../assets/media/app-editor.png)
 
 The app only listens on `127.0.0.1`, refuses other host names, and needs a per-start token for every change.
 
@@ -93,4 +105,4 @@ harness, so the app loads nothing from the internet. The choice is saved in `app
 
 ![The same build in the light look](../../../assets/media/app-light.png)
 
-![Settings, Look: automatic, light or dark, and the four dark colour sets as small pictures](../../../assets/media/app-appearance.png)
+![Settings, Look: Automatic, Light or Dark, and the four dark colour sets](../../../assets/media/app-appearance.png)

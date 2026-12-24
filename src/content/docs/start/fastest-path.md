@@ -11,7 +11,7 @@ You need [Node.js 22.18+](/start/install/), git, and a model server; [LM Studio]
 [Ollama](https://ollama.com/) is the easiest. Then:
 
 ```bash
-git clone https://github.com/Viktotovich/vb-harness-for-agentic-building.git
+git clone https://github.com/V-and-Bruno/vb-harness-for-agentic-building.git
 cd vb-harness-for-agentic-building
 npm start
 ```
@@ -24,11 +24,11 @@ npm ci --prefix desktop    # once: the app window (Electron)
 npm run desktop
 ```
 
-The app walks you through the rest: choose a model, add a project, say what you want. Models that LM Studio or Ollama
-already have running are listed with a **Use** button. Any other OpenAI-compatible server goes under **Another server**
-in **Settings → Models**.
+The app shows one thing to do at a time. A running model is connected for you, and the first thing you ask for becomes
+its own project. Everything else, such as another server or a plan you already pay for, is under **Other choices** and in
+**Settings**.
 
-**Just looking?** **Watch a demo** (or `npm start -- demo`) builds a tiny sample project with a scripted model, with a
+**Just looking?** **Other choices → Watch a demo** (or `npm start -- demo`) builds a tiny sample project with a scripted model, with a
 failed check, its fix and a review, in under a minute. It needs no model and touches none of your files.
 
 If a project is not ready yet (dependencies not installed, a generated folder missing), the app says so above the text
