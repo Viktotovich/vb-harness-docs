@@ -28,6 +28,7 @@ const PAGES = [
   { slug: "start/the-command-line", title: "Quick start: the command line", sections: ["Quick start: the command line"] },
   { slug: "guides/projects", title: "Projects and workspaces", sections: ["Projects and workspaces"] },
   { slug: "guides/assistants", title: "Assistants: Claude, GPT, Gemini and OpenCode", sections: ["Assistants: Claude, GPT, Gemini and OpenCode"] },
+  { slug: "guides/taskmaster", title: "Taskmaster", sections: ["Taskmaster: a notepad you and your AI sessions share"] },
   { slug: "guides/skills-and-tools", title: "Skills, tool servers and long chats", sections: ["Skills, tool servers and long chats"] },
   { slug: "guides/progress", title: "Points, levels and milestones", sections: ["Points, levels and milestones"] },
   { slug: "guides/help-and-shortcuts", title: "Help, settings and shortcuts", sections: ["Help, settings and shortcuts"] },
@@ -52,7 +53,7 @@ const FILES = [
 // Sections that only make sense in the README itself.
 const SKIP = ["Contents", "Cookbook: an Astro landing page"];
 // Videos are served as they are; everything else goes through Astro's image pipeline.
-const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$|^phone-.*\.png$/;
+const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$|^(?:phone-|taskmaster).*\.png$/;
 
 const githubSlug = (s) => s.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 
@@ -79,7 +80,7 @@ function rewrite(md, sourceDir, pageSlug) {
   // served as they are, so point those at /media/ first.
   md = md.replace(/\]\((?:\.\.\/)*docs\/media\/([^)\s]+\.(?:mp4|webm))\)/g, "](/media/$1)");
   // images written as HTML (to set a width) are served as they are too
-  md = md.replace(/<img src="docs\/media\/(phone-[^"]+)"/g, '<img src="/media/$1"');
+  md = md.replace(/<img src="docs\/media\/((?:phone-|taskmaster)[^"]+)"/g, '<img src="/media/$1"');
   return md.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (all, bang, text, href) => {
     if (/^(https?:|mailto:)/.test(href)) return all;
     if (href.startsWith("#")) {
