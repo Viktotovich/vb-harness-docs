@@ -12,7 +12,7 @@ the text box. The first time, it asks you to choose a model.
 
 [![Video: the welcome screen, one click on Start, then the demo build running to the end (sample data)](/media/first-run-preview.webp)](/media/first-run.mp4)
 
-![The start page: "What should we build?", your progress, your next tasks from Taskmaster, and the text box with Chat and Build, and the model](../../../assets/media/app-home.png)
+![The start page: "What should we build?", your next tasks from Taskmaster with your progress below them, and the text box with Chat and Build, and the model](../../../assets/media/app-home.png)
 
 **The screen has three parts.** On the left, your chats, with a mark on
 one that is building, waits for you or stopped (Ctrl+B hides this part). In
@@ -62,7 +62,7 @@ everything stays on your computer.
 Say what you want with the text box on **Build**. Without a project, the app makes a plain HTML one, named after what you
 asked for; to work on code you have, pick or add a project first. The card in the chat then says, in plain
 words, what is happening ("Writing code", "Running your checks", "Fixing what the checks found") and ticks off each
-part as it is done. If something needs your answer, the card asks it.
+piece as it is done. If something needs your answer, the card asks it.
 
 **Details** on the card holds the rest: which checks ran, how many answers were rejected and why, and, in agent mode,
 what the agent did, with a box to send it a note. Catching bad output is the harness doing its job; none of it
@@ -70,11 +70,11 @@ reaches your code.
 
 A stopped or failed build says why in one sentence, keeps what was finished, and offers **Continue** or **Try again**.
 
-![A finished build: three parts ticked off with their points, the VBH stamp and the Review changes button](../../../assets/media/app-build.png)
+![A finished build: three pieces ticked off with their points, the VBH stamp and the Review changes button](../../../assets/media/app-build.png)
 
 ### 4. Look at the changes, and edit them
 
-**A build whose every part passed the checks gets the VBH stamp.** Click it to copy or save the build as a picture. The
+**A build whose every piece passed the checks gets the VBH stamp.** Click it to copy or save the build as a picture. The
 picture shows numbers only, unless you choose to add what you asked for.
 
 **Review changes** opens the panel on the right. The bar at its top says whether the result passed its checks, with the
@@ -87,7 +87,7 @@ button for the next step:
 - **Run checks** runs your project's checks again, over everything, including what you edited.
 - **Summary** is the [report](/guides/understanding-a-run/).
 
-![A finished build: the parts ticked off and the VBH stamp in the chat, and beside it every changed line](../../../assets/media/app-changes.png)
+![A finished build: the pieces ticked off and the VBH stamp in the chat, and beside it every changed line](../../../assets/media/app-changes.png)
 
 All of this happens in the build's separate copy. Your project has none of it until you add it: **Keep changes**
 shows the one command that does (`git merge harness/RUN_ID`), ready to copy. The harness never merges for you. If you

@@ -19,5 +19,5 @@ and paste its summary, as described in [CONTRIBUTING.md](https://github.com/V-an
 
 ## License
 
-[MITNC-1.0](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/LICENSE) (`LicenseRef-MITNC-1.0`), by [V and Bruno LLC](https://vandbruno.net/). See [LICENSE](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/LICENSE) and [NOTICE](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/NOTICE). The bundled
+[Apache-2.0](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/LICENSE), by [V and Bruno LLC](https://vandbruno.net/). See [LICENSE](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/LICENSE) and [NOTICE](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/NOTICE). The bundled
 Inter font is under the SIL Open Font License ([OFL.txt](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/src/ui/public/fonts/OFL.txt)).

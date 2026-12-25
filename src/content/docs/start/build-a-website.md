@@ -31,9 +31,14 @@ own.*
    Windows, Apple's Command Line Tools and [Homebrew](https://brew.sh/) on a Mac. If it can't install one, it opens
    the official download page. The first start also downloads the app window (about 120 MB, once). Then VB Harness opens
    in a window of its own. Closing that window stops it; if a build is running, it asks first.
-5. **In the app:** press the one big button. It starts your model and connects it. Then say what you want ("a page for
-   my bakery with opening hours and a menu…"). The app makes the project by itself. When it's done, **Preview** shows
-   your site, and **Review changes** shows the code.
+5. **In the app:** press the one big button. It starts your model and connects it. Then choose **Make a website**, give it
+   a name, and say what it is for ("a page for my bakery with opening hours and a menu…"). When it's done, **Preview**
+   shows your site, and **Review changes** shows the code.
+
+**Make a website** uses [VB Scoot](https://github.com/V-and-Bruno/vb-scoot), the way we recommend to build a website. It asks
+the model small questions, writes the code itself and checks the site at the end, so a small model on your own computer can
+manage.
+You can also just type what you want: without VB Scoot, the app starts a plain page by itself, as in the video.
 
 If something is missing, the app says what and usually offers a button that fixes it. Local models make mistakes, so
 look over the result before you publish it.

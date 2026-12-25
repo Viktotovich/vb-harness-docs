@@ -46,7 +46,7 @@ what **Settings → Skills and tools** and **Progress** change:
 "skills": ["review"],                           // skills that are on
 "mcp": { "tickets": { "url": "https://example.com/mcp", "tools": "read", "keyEnv": "TICKETS_KEY" } },
 "chat": { "autoCompact": true, "compactAt": 80, "suggest": false },   // suggest: guess what you write next
-"rewards": { "on": true, "goal": 3, "sound": false }
+"rewards": { "on": true, "goal": 3, "sound": false, "rest": [0, 6] }   // rest: up to 3 days off, 0 is Sunday
 ```
 
 **Stacks** say how to check a project. The Astro stack in the example (each command runs as

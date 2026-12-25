@@ -17,7 +17,7 @@ sidebar:
 | **Import chats** | Bring your chats from Claude, ChatGPT or Gemini: from this computer with one click, or from an export file. |
 | **Projects** | Your projects: add, preview, or take one off the list. |
 | **Building** | How careful a build is, step by step or agent, and which key sends a message. |
-| **Progress** | Your level, daily goal, streak and milestones, and the switch to turn them off. |
+| **Progress** | Your level, daily goal, streak, days off, collection and milestones, and the switch to turn them off. |
 | **Look** | Light, dark or your computer's setting, and the colours. |
 | **Phone** | [LAN mode](/guides/phone/). |
 | **Check and help** | **Check my setup**, how it works, and the keys. |
