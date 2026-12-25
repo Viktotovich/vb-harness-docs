@@ -12,7 +12,7 @@ the text box. The first time, it asks you to choose a model.
 
 [![Video: the welcome screen, one click on Start, then the demo build running to the end (sample data)](/media/first-run-preview.webp)](/media/first-run.mp4)
 
-![The start page: "What should we build?", your progress, and the text box with Chat and Build, and the model](../../../assets/media/app-home.png)
+![The start page: "What should we build?", your progress, your next tasks from Taskmaster, and the text box with Chat and Build, and the model](../../../assets/media/app-home.png)
 
 **The screen has three parts.** On the left, your chats, with a mark on
 one that is building, waits for you or stopped (Ctrl+B hides this part). In
