@@ -15,7 +15,9 @@ three ways:
   wrong. A folder without version history (git) gets it when you add it; the dialog says so first. Linked folders are
   stored by name in your `config.json`.
 - **From the internet.** A shallow clone of an `https://` URL into `projects/<name>`.
-- **New project.** Pick a starter: **Astro**, **Next.js**, **Vite + React**, or **Plain HTML**. The first three
+- **New project.** Pick a starter. **Website** is the one we recommend for a website: it uses
+  [VB Scoot](#websites-with-vb-scoot) (`npm create vb-scoot@latest`). The others are **Plain HTML**, **Astro**, **Next.js** and
+  **Vite + React**. Astro, Next.js and Vite
   run their official `create` command (`npm create astro@latest`, `npx create-next-app@latest`,
   `npm create vite@latest`) into `projects/<name>`. **Plain HTML** downloads nothing: it writes `index.html`,
   `style.css`, `app.js` and `package.json`, ready in under a second. Each ends with `git init` and a first commit.

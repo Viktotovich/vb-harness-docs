@@ -15,17 +15,21 @@ Add a pricing section to the home page, matching https://www.figma.com/design/FI
 
 1. In Figma, select the frame (or a component instance inside it) and use **Copy link**. A link to a whole file is
    refused, because it doesn't say what to build.
-2. Create a Figma personal access token with read access to file content, and put it in the `FIGMA_TOKEN` env var. To
-   use another variable, set `"figmaTokenEnv"` in `config.json`. **Settings → Models** says whether that variable is
-   set. It never shows the token.
+2. Create a Figma personal access token with read access to file content, and put it in the `FIGMA_TOKEN` env var.
+   **Settings → Models → Figma** shows each step and says whether the variable is set. It never shows the token. To use another
+   variable, set `"figmaTokenEnv"` in `config.json`.
 
 When the run starts, the harness reads each linked frame once and adds it to the run's `request.md` as a short outline:
 structure, sizes, spacing, colours, corner radii (each corner on its own when they differ), type and wording. Pipeline and agent modes both use it, so the model needs no image
-support and no Figma tools. A design that can't be read stops the run before any model is called, and the run shows the reason.
+support. A design that can't be read stops the run before any model is called, and the run shows the reason.
 
-**Limits:** the outline is text, so images and icons appear only as named placeholders, and it stops at 5,000
-characters, so link a section rather than a whole page. It's read once, so later changes in Figma don't reach a
-running run.
+**Larger designs:** a model that can call tools (in Chat, and in Build in agent mode) can go on reading with `figma_read`: small parts of
+the design, each line with its id, so it can open just the section it works on. In Build, `figma_image` saves a picture or an icon of the
+design as a new PNG, JPG or SVG file in the run's copy of your project.
 
-**Safety:** only links in your request are read, so a model or a repo file can't choose what's fetched. Requests are
-read-only. The token goes only into the request to Figma, and layer names and text reach models as untrusted data.
+**Limits:** the outline in the request stops at 5,000 characters. In pipeline mode that is all the model sees, and pictures are only named
+placeholders, so link a section rather than a whole page. What was read is used for 5 minutes, because some Figma plans allow few
+reads. When Figma says there were too many, the message says how long to wait.
+
+**Safety:** only files you linked to yourself are read, so a model or a repo file can't choose another one. Requests are
+read-only. The token goes only into the request to Figma's API, pictures come only from Figma's own hosts, and layer names and text reach models as untrusted data.

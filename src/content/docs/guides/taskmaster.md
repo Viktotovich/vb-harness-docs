@@ -13,7 +13,7 @@ at the top make headings, bold and italic text, tickets to tick off, bullets and
 
 <img src="/media/taskmaster.png" alt="Taskmaster: requests of two other sessions with Approve and Decline, above the page they want to change" width="760">
 
-**On the start screen** you see your next three tasks, below your progress. Tick one off, add one, or click one to put it in the
+**On the start screen** you see your next four tasks, above your progress. Tick one off, add one, or click one to put it in the
 text box, ready to build. Your next reminder and the requests that wait for you show there too.
 
 Other AI sessions can use the same page. Click **Share**, then **Copy invitation**, and paste it into the other
