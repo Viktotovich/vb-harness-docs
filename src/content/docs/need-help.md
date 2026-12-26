@@ -22,7 +22,7 @@ the time yourself, V and Bruno LLC, who build and maintain it, can help.
 
 ## Get in touch
 
-Tell us what you are working with and what you want it to do: [vandbruno.net](https://vandbruno.net/).
+Tell us what you are working with and what you want it to do: [vandbruno.net/services/ai](https://vandbruno.net/services/ai).
 
 For bugs and feature requests in the harness itself, open an issue on
 [GitHub](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/issues).
