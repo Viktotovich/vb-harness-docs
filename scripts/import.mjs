@@ -35,6 +35,7 @@ const PAGES = [
   { slug: "guides/phone", title: "Use it on your phone", sections: ["Use it from your phone (LAN mode)", "Run it on an Android phone"] },
   { slug: "guides/understanding-a-run", title: "Understanding a run", sections: ["Understanding a run"] },
   { slug: "guides/figma", title: "Building from a Figma design", sections: ["Building from a Figma design"] },
+  { slug: "guides/websites-with-vb-scoot", title: "Websites with VB Scoot", sections: ["Websites with VB Scoot"] },
   { slug: "guides/configuration", title: "Configuration", sections: ["Configuration"] },
   { slug: "guides/choosing-a-model", title: "Choosing and checking a model", sections: ["Choosing and checking a model"] },
   { slug: "guides/using-with-claude", title: "Using with Claude", sections: ["Using with Claude"] },
@@ -43,15 +44,17 @@ const PAGES = [
   { slug: "concepts/evaluation", title: "Evaluation", sections: ["Evaluation"] },
   { slug: "concepts/limitations", title: "Limitations", sections: ["Limitations"] },
   { slug: "concepts/why-typescript", title: "Why TypeScript", sections: ["Why TypeScript"] },
+  { slug: "concepts/rewarding", title: "Making work as rewarding as it can be", sections: ["Making work as rewarding as it can be"] },
   { slug: "project/development", title: "Development and license", sections: ["Development", "License"] },
   { slug: "project/disclaimer", title: "Disclaimer", sections: ["Disclaimer"] }
 ];
 const FILES = [
+  { slug: "cookbook/tidewater-clay-vb-scoot", title: "A pottery studio site with VB Scoot", file: "docs/cookbook/tidewater-clay-vb-scoot.md" },
   { slug: "cookbook/astro-landing-page", title: "An Astro landing page with a local model", file: "docs/cookbook/astro-landing-page.md", strip: ["**Contents**"] },
   { slug: "concepts/decisions", title: "Design decisions", file: "docs/decisions.md" }
 ];
 // Sections that only make sense in the README itself.
-const SKIP = ["Contents", "Cookbook: an Astro landing page"];
+const SKIP = ["Contents", "Cookbook: an Astro landing page", "Cookbook: a landing page", "We make unreliable AI reliable"];
 // Videos are served as they are; everything else goes through Astro's image pipeline.
 const AS_IS = /\.(mp4|webm|webp)$|-poster\.png$|^(?:phone-|taskmaster).*\.png$/;
 
@@ -91,6 +94,7 @@ function rewrite(md, sourceDir, pageSlug) {
     const repoPath = posix.normalize(posix.join(sourceDir, path));
     if (repoPath === "README.md") return `${bang}[${text}](${hash && anchorPage.has(hash) ? anchorPage.get(hash) : "/"})`;
     if (repoPath === "docs/cookbook/astro-landing-page.md") return `${bang}[${text}](/cookbook/astro-landing-page/)`;
+    if (repoPath === "docs/cookbook/tidewater-clay-vb-scoot.md") return `${bang}[${text}](/cookbook/tidewater-clay-vb-scoot/)`;
     if (repoPath === "docs/decisions.md") return `${bang}[${text}](/concepts/decisions/)`;
     if (repoPath.startsWith("docs/media/")) {
       const name = repoPath.slice("docs/media/".length);

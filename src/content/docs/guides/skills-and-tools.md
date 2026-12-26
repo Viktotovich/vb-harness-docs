@@ -9,9 +9,10 @@ sidebar:
 
 **Settings → Skills and tools** has what your chats can use:
 
-- **Skills** are instructions for one kind of work: a folder with a `SKILL.md`. The harness finds them in its own `skills/`
-  folder and in `~/.agents/skills` and `~/.claude/skills`. Turn one on and a model reads it when your request fits. To use one
-  yourself, start a message with its name, such as `/review`, or pick it from the **+** menu.
+- **Skills** are instructions for one kind of work. Use **New skill** or **Import a file** (`.md`) right in **Settings →
+  Skills and tools** to add, edit or remove skills saved in VB Harness; it also finds skills in `~/.agents/skills` and
+  `~/.claude/skills`. Turn one on and a model reads it when your request fits. To use one yourself, start a message with its
+  name, such as `/review`, or pick it from the **+** menu.
 - **Tool servers (MCP)** connect a chat to other services. Give the server's address, and the name of the environment
   variable that holds its key. **Read only** offers just the tools the server marks as safe to read with. A server that is a program
   on your computer is started by an assistant that supports it (Claude), never by the harness. GPT and Gemini use the
