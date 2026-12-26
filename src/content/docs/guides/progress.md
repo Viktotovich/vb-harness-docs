@@ -15,5 +15,5 @@ of work.
 ![Settings, Progress: level, daily goal, streak and next milestone, and the last 14 days, with the tabs Collection, Milestones and Settings](../../../assets/media/app-progress.png)
 
 Nothing is random, nothing runs out, and demos do not count. Choose your daily goal and your days off, add a sound, or turn
-all of it off in the same place. [Making work as rewarding as it can be](#making-work-as-rewarding-as-it-can-be) says what
+all of it off in the same place. [Making work as rewarding as it can be](/concepts/rewarding/) says what
 else happens when you finish something, and why.
