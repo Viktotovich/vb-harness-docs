@@ -30,11 +30,11 @@ export default defineConfig({
       head: [
         { tag: "meta", attrs: { name: "theme-color", content: "#14161a" } },
         // The link preview for every page: the app at work, with the name and what it does.
-        { tag: "meta", attrs: { property: "og:image", content: "https://vb-harness.vandbruno.net/og.png" } },
+        { tag: "meta", attrs: { property: "og:image", content: "https://vb-harness.vandbruno.net/og-v2.png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
         { tag: "meta", attrs: { property: "og:image:alt", content: "VB Harness: local models write, your checks decide. The app showing a finished build and its changed lines." } },
-        { tag: "meta", attrs: { name: "twitter:image", content: "https://vb-harness.vandbruno.net/og.png" } }
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://vb-harness.vandbruno.net/og-v2.png" } }
       ],
       sidebar: [
         { label: "Getting started", items: [{ autogenerate: { directory: "start" } }] },
