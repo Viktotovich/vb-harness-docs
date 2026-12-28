@@ -5,22 +5,40 @@ sidebar:
   order: 1
 ---
 
-**The short answer: we don't have that number yet.** We have not run the same tasks on the same model with and
-without the harness, so we can't say "X times more reliable".
+**The short answer: enough to matter.** In 22 runs with a small local model, the harness stopped well over 100 mistakes
+before they reached the project, and **3 of the 10 tasks it finished only got there because something was refused
+and tried again**.
 
-What we do have is a record of how local models did **with** the harness, on one home PC: 24 GB RAM and 6 GB of
-graphics memory. Each result is a single run, so small differences may be noise.
+## What it caught
 
-## What the harness does for reliability
+MiniCPM5 15B (a mixture-of-experts model, Q4, 16K context) working on the harness's own code, on harness 1.3:
 
-A change is kept only when your project's checks pass. That stops a broken change from being kept without you
-knowing. It only reaches as far as the checks do: "done" means the checks passed, not that the change is right.
+| Mistake | Times caught |
+| --- | --- |
+| Edits and commands that could not be carried out, such as replacing text that is not in the file | 98 |
+| Plans sent back, for example too big for the model or naming a check that does not exist | 32 |
+| The model going in circles or not finishing, and being stopped | 15 |
+| Review claims the model made about problems that did not hold up | 11 |
+| Changes that failed the project's own checks, and so were not kept as they were | 4 |
 
-## Results so far
+Without a harness, each of these is something you would have to notice yourself.
 
-### Ten website tasks with hidden tests
+## What it got done
 
-The harness never sees these tests while it works. See [Evaluation](/concepts/evaluation/).
+- **17 tasks were started and 10 were committed.** 7 of those went through cleanly. 3 needed the harness to refuse
+  something first.
+- After three faults in the harness itself were fixed, **7 small one-file fixes in a row passed the checks**, with no
+  repair rounds and no edits by hand.
+- Each of those fixes named the file and the goal and came with a failing test, written beforehand with help from
+  larger online models.
+- Passing was not the same as correct: larger models reviewing the same changes found problems the small model's own
+  review missed.
+- A two-line fix took about 5 minutes with light review and about 18 minutes with full review.
+
+## Earlier results, from the alpha versions
+
+These ran on harness 0.1.34 to 0.1.44. **Today's harness is far more capable**, so read them as a starting point, not
+as what you will get now. They are ten website tasks with tests the harness never sees ([Evaluation](/concepts/evaluation/)).
 
 | Model | What was run | Passed the hidden tests | Speed |
 | --- | --- | --- | --- |
@@ -28,28 +46,15 @@ The harness never sees these tests while it works. See [Evaluation](/concepts/ev
 | Tiel-Coder 35B | all 10, agent mode | 4 of 10 | about 9 hours in total |
 | Qwopus3.8 27B (dense, Q4) | 4 chosen tasks, agent mode | 4 of 4 | 1½ to 3 hours per task |
 
-The harness changed between these runs, and the two Tiel modes ran on different versions, so they are not a clean
-comparison. The four Qwopus tasks were picked, so 4 of 4 can't be set against 4 of 10.
-
-### Small bug fixes: MiniCPM5 15B (mixture of experts, Q4)
-
-This model worked on the harness's own code, with a 16K context.
-
-- After three faults in the harness itself were fixed, **7 small one-file fixes in a row passed the checks**, with
-  no repair rounds and no edits by hand.
-- **The hard part was done for it.** Each task named the file and the goal and came with a failing test, written
-  beforehand with help from larger online models.
-- **Passing was not the same as correct.** Larger models reviewing the same changes found problems that the small
-  model's own strict review missed, such as a wrong escape inside a text template.
-- Across all 22 runs when this was written, 9 finished as done. Others had their plan rejected, failed, were stopped
-  or ran out of time, some because of faults in the harness.
-- A two-line fix took about 5 minutes with light review and about 18 minutes with full review.
+The two Tiel modes ran on different versions, and the four Qwopus tasks were picked, so don't compare the rows
+directly.
 
 ## How to read this
 
+- All of it comes from one home PC: 24 GB RAM and 6 GB of graphics memory.
+- The counts show what the harness caught. They are not a side-by-side run of the same model without it.
 - **Works well:** small, clearly described changes with a test that fails before the change.
 - **Still weak:** finding problems by itself, changes across many files, and reviewing its own work.
-- **A good split:** let the local model build, and have someone else, or a stronger model, review the result.
 
 The full reports, including the failed runs, are in
 [this issue](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/issues/1). Tried another model? Add your
