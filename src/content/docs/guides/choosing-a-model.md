@@ -34,3 +34,5 @@ model to 0.356 with the adapter. The adapter did better on 66 of the 73, with an
 What it does not do yet: it still invents APIs at times, it has not been measured in harness agent runs (with
 thinking and tool calls), and the dataset is partial. The harness stays model-agnostic: the adapter is loaded by
 your model server, not set in the harness, which probes the result like any other model.
+
+How local models have done on the harness so far: [How much more reliable is it?](/concepts/how-much-more-reliable/)
