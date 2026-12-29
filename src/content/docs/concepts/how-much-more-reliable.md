@@ -11,7 +11,8 @@ and tried again**.
 
 ## What it caught
 
-MiniCPM5 15B (a mixture-of-experts model, Q4, 16K context) working on the harness's own code, on harness 1.3:
+**This is the harness healing the harness.** MiniCPM5 15B (a mixture-of-experts model, Q4, 16K context) used VB Harness
+1.3 to fix and improve VB Harness's own code. All the numbers in this section come from that work:
 
 | Mistake | Times caught |
 | --- | --- |
