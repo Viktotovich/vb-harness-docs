@@ -14,8 +14,8 @@ is work a small local model can manage.
 **Pick Astro, Next.js or Vite instead** when you want to write the code yourself, or when you build another kind of app. VB Scoot
 is not made for bookings or payments.
 
-1. On the start page, choose **Make a website**, give it a name, and click **Continue**, then **Create project**. (Or: **Add a project → New
-   project → Website**. **Website with sign-in** also keeps what people send you.)
+1. On the start page, choose **Make a website**, give it a name, and click **Continue**, then **Create project**. **VB Scoot** is picked
+   already; Astro, Next.js, Vite + React and plain HTML are next to it, and **VB Scoot + sign-in** also keeps what people send you.
 2. In **Build**, say what the site is for: its name, what you offer, how to reach you. A link to a Figma frame works too.
 3. The model answers VB Scoot's questions from what you wrote. If a fact is missing, the card asks you.
 4. Click **Preview** to look at the site, keep the result when you like it, and click **Put it online** (or **Keep and put

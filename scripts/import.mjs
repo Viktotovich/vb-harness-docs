@@ -37,7 +37,8 @@ const PAGES = [
   { slug: "guides/figma", title: "Building from a Figma design", sections: ["Building from a Figma design"] },
   { slug: "guides/websites-with-vb-scoot", title: "Websites with VB Scoot", sections: ["Websites with VB Scoot"] },
   { slug: "guides/configuration", title: "Configuration", sections: ["Configuration"] },
-  { slug: "guides/choosing-a-model", title: "Choosing and checking a model", sections: ["Choosing and checking a model"] },
+  { slug: "guides/choosing-a-model", title: "Choosing and checking a model", sections: ["Choosing and checking a model"],
+    alsoHere: "How local models have done on the harness so far: [How much more reliable is it?](/concepts/how-much-more-reliable/)" },
   { slug: "guides/using-with-claude", title: "Using with Claude", sections: ["Using with Claude"] },
   { slug: "guides/troubleshooting", title: "Troubleshooting", sections: ["Troubleshooting"] },
   { slug: "concepts/safety-model", title: "Safety model", sections: ["Safety model"] },
@@ -49,6 +50,7 @@ const PAGES = [
   { slug: "project/disclaimer", title: "Disclaimer", sections: ["Disclaimer"] }
 ];
 const FILES = [
+  { slug: "guides/add-ons", title: "Add-ons", file: "docs/add-ons.md", order: 10.5 },
   { slug: "cookbook/tidewater-clay-vb-scoot", title: "A pottery studio site with VB Scoot", file: "docs/cookbook/tidewater-clay-vb-scoot.md" },
   { slug: "cookbook/astro-landing-page", title: "An Astro landing page with a local model", file: "docs/cookbook/astro-landing-page.md", strip: ["**Contents**"] },
   { slug: "concepts/decisions", title: "Design decisions", file: "docs/decisions.md" }
@@ -75,6 +77,7 @@ function sections(md) {
 // README anchor (and cookbook ../../README.md#anchor) -> the page holding that section, plus its own anchor.
 const anchorPage = new Map();
 for (const p of PAGES) p.sections.forEach((t, i) => anchorPage.set(githubSlug(t), `/${p.slug}/${i === 0 ? "" : "#" + githubSlug(t)}`));
+anchorPage.set(githubSlug("Add-ons: pages of your own"), "/guides/add-ons/");
 anchorPage.set(githubSlug("Cookbook: an Astro landing page"), "/cookbook/astro-landing-page/");
 
 function rewrite(md, sourceDir, pageSlug) {
@@ -95,6 +98,7 @@ function rewrite(md, sourceDir, pageSlug) {
     if (repoPath === "README.md") return `${bang}[${text}](${hash && anchorPage.has(hash) ? anchorPage.get(hash) : "/"})`;
     if (repoPath === "docs/cookbook/astro-landing-page.md") return `${bang}[${text}](/cookbook/astro-landing-page/)`;
     if (repoPath === "docs/cookbook/tidewater-clay-vb-scoot.md") return `${bang}[${text}](/cookbook/tidewater-clay-vb-scoot/)`;
+    if (repoPath === "docs/add-ons.md") return `${bang}[${text}](/guides/add-ons/)`;
     if (repoPath === "docs/decisions.md") return `${bang}[${text}](/concepts/decisions/)`;
     if (repoPath.startsWith("docs/media/")) {
       const name = repoPath.slice("docs/media/".length);
@@ -141,12 +145,12 @@ PAGES.forEach((p, i) => {
     if (body === undefined) throw new Error(`README has no section "## ${t}"`);
     return j === 0 ? body : `## ${t}\n\n${body}`;
   });
-  write(p.slug, p.title, rewrite(parts.join("\n\n"), ".", p.slug), i + 1, "README.md");
+  write(p.slug, p.title, rewrite(parts.join("\n\n"), ".", p.slug) + (p.alsoHere ? `\n\n${p.alsoHere}` : ""), i + 1, "README.md");
 });
 FILES.forEach((f, i) => {
   let md = readFileSync(join(harness, f.file), "utf8").replace(/<!--[\s\S]*?-->\s*/g, "").replace(/^# .+\n+/, "");
   for (const marker of f.strip || []) md = md.replace(new RegExp(`${marker.replace(/\*/g, "\\*")}\\n[\\s\\S]*?(?=\\n## )`), "");
-  write(f.slug, f.title, rewrite(md.trim(), posix.dirname(f.file), f.slug), 100 + i, f.file);
+  write(f.slug, f.title, rewrite(md.trim(), posix.dirname(f.file), f.slug), f.order ?? 100 + i, f.file);
 });
 rmSync(assets, { recursive: true, force: true });
 rmSync(pub, { recursive: true, force: true });
