@@ -43,6 +43,7 @@ goes to that tool's company, under your plan with them. One difference: GPT's to
 own sandbox that cannot write files.
 
 Everything the harness knows about a tool is in [`assistants.json`](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/blob/main/assistants.json). Claude has been tested with the real tool.
-OpenCode 1.1, 1.14, 1.19 and 2.4 were run with a stand-in model that asked for commands, writes and files outside the
+Pictures you add to a chat go to every assistant whose model sees them: tested with Claude, and with OpenCode 1.14 and two of its models. For GPT
+and Gemini they follow the tools' source code and documentation, untested. OpenCode 1.1, 1.14, 1.19 and 2.4 were run with a stand-in model that asked for commands, writes and files outside the
 folder: all were refused. Older ones ignore the limits, so the harness does not use them. GPT and Gemini follow their makers' documentation and were tested with stand-ins only, so please
 [tell us](https://github.com/V-and-Bruno/vb-harness-for-agentic-building/issues) if one does not answer.

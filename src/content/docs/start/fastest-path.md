@@ -11,7 +11,7 @@ You need [Node.js 22.18+](/start/install/), git, and a model server; [LM Studio]
 [Ollama](https://ollama.com/) is the easiest. Then:
 
 ```bash
-git clone https://github.com/V-and-Bruno/vb-harness-for-agentic-building.git
+git clone --depth 1 https://github.com/V-and-Bruno/vb-harness-for-agentic-building.git
 cd vb-harness-for-agentic-building
 npm start
 ```

@@ -45,7 +45,11 @@ switched to **Build**, for you to edit and send: nothing starts until you do.
 - With a model that calls tools, the chat can look through one project: it can list, read and search the files git
   tracks, and nothing else. Files that look like secrets stay out of its reach, and what it looked at is listed above
   the reply. What it reads goes to your model server, so you choose the project; by default there is none.
-- The **+** button adds a picture (for models that see them), a table (`.csv`, `.xlsx`) or a PDF.
+- Drag files anywhere onto the page, paste them, or use the **+** button: pictures (for models that see them), PDF, Word, PowerPoint,
+  Excel and CSV files, and any text file. The page takes the words out of them, the model gets those, and the files stay as they are.
+  How much of a long file fits depends on the model's memory; the chat says when a part is cut. Files that look like keys or passwords are refused.
+- Name a file in your own words ("the spring-prices PDF in my Downloads") and the app offers to attach it. The model never opens a file
+  of yours by itself: nothing is read until you click.
 - A Figma link you type is opened for you, with [your `FIGMA_TOKEN`](/guides/figma/).
 - A long chat fills the model's context. The earlier turns are summed up by themselves when it is
   [80% full](/guides/skills-and-tools/); `/compact` does it at once, and `/clear` empties the chat.
@@ -72,12 +76,52 @@ A stopped or failed build says why in one sentence, keeps what was finished, and
 
 ![A finished build: three pieces ticked off with their points, the VBH stamp and the Review changes button](../../../assets/media/app-build.png)
 
+### Agent: your files, answered and sorted
+
+**Agent** answers from files outside your projects: PDFs, Word, Excel and PowerPoint files, tables and text. It can also sort them, name them after what is
+in them, and write a summary or a table.
+
+1. Choose **Agent** next to Chat and Build, and ask, such as *Which of these invoices are over 500?* or *Sort these scans by month.*
+2. Choose the folder it works in. The next chat begins there again.
+3. It lists, finds and reads what it needs. The answer names the files. Numbers and quotes that are in no file are listed below it, so you can
+   check them.
+
+- **You decide on every change.** What it would like to do comes as a list: other names and places, files for the bin, new text files, and changes in text
+  files, with before and after. Nothing happens until you click **Do it**, and you can take single files off.
+- **Undo puts everything back,** also days later. What was binned or changed is kept until you delete it for good yourself. A file you changed since is left
+  alone. If the computer stops halfway, the card offers to finish or to undo.
+- **It writes plain text only** (such as .txt, .md and .csv), never programs, and does not change code projects: **Build** does that, with checks.
+- **How careful it is, is your choice.**
+  - *Careful:* you approve every change, file by file.
+  - *Balanced:* it asks before it changes files, and again for each delete, overwrite or command.
+  - *Quick (not recommended):* files change without asking, and you can undo it. With a model other than Claude or GPT it warns you first. A
+    command of its own still asks, as described below.
+- **Outside the folder it sees names only.** When it needs something from elsewhere, it can look up where a file with that name is. Before it opens that
+  place, it asks you. Your yes counts for the chat.
+- **Keys stay hidden.** Hidden files, password stores and keys are never listed or read, and lines such as
+  `password: …` are blanked.
+- **With a model that is not on your computer, the line under the box says so:** what it reads is sent there.
+- **It can run a few safe commands**, such as disk space, the largest files or files that are there twice. They are written in the harness and only
+  look.
+- **It can write a command of its own when nothing else will do.** The model must take the risk, and you see what the command is for, what it does and its
+  code. It runs once, after your click.
+
+  > **Warning: this is an escape hatch.** Such a command is not held to the folders you opened, can go online, and is not covered by Undo. Nobody
+  > checked it. A file someone else wrote can hold a hidden order for the model, so say yes only to what you asked for.
+  >
+  > `"ownCommands": true` in `assistants.json` (Claude, GPT, Gemini and OpenCode) skips the click only while the chat holds nothing but your own
+  > words. Once the model has seen a file, a list, a picture or any result, it must ask. What you paste counts as your words. Take the
+  > setting out to be asked every time.
+
+- For now Agent works with Claude, OpenCode and models from a server such as LM Studio. GPT and Gemini cannot be held to answering only, so they are not offered.
+- Paired phones do not have Agent.
+
 ### 4. Look at the changes, and edit them
 
 **A build whose every piece passed the checks gets the VBH stamp.** Click it to copy or save the build as a picture. The
 picture shows numbers only, unless you choose to add what you asked for.
 
-**Review changes** opens the panel on the right. The bar at its top says whether the result passed its checks, with the
+**Preview** shows the result, and **Keep it** adds it to your project. **Review changes** opens the panel on the right. The bar at its top says whether the result passed its checks, with the
 button for the next step:
 
 - **Changes** shows every changed file, line by line: what was added in green, what was removed in red, and the part of a line
@@ -89,8 +133,8 @@ button for the next step:
 
 ![A finished build: the pieces ticked off and the VBH stamp in the chat, and beside it every changed line](../../../assets/media/app-changes.png)
 
-All of this happens in the build's separate copy. Your project has none of it until you add it: **Keep changes**
-shows the one command that does (`git merge harness/RUN_ID`), ready to copy. The harness never merges for you. If you
+All of this happens in the build's separate copy. Your project has none of it until you add it: **Keep changes** asks once more and
+adds the build to your project. The same as a command is there too (`git merge harness/RUN_ID`), if you prefer the terminal. If you
 don't want the result, there is nothing to undo.
 
 ![The Files tab: the files of a sample bakery site, with one page open in the editor](../../../assets/media/app-editor.png)

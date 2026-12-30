@@ -18,7 +18,7 @@ sidebar:
 | **Projects** | Your projects: add, preview, or take one off the list. |
 | **Building** | How careful a build is, step by step or agent, and which key sends a message. |
 | **Progress** | Your level, daily goal, streak, days off, collection and milestones, and the switch to turn them off. |
-| **Look** | Light, dark or your computer's setting, and the colours. |
+| **Look** | Light, dark or your computer's setting, the colours, and the mascot: a small builder that does what the model is doing. Switch it off for a plain spinner. |
 | **Phone** | [LAN mode](/guides/phone/). |
 | **Check and help** | **Check my setup**, how it works, and the keys. |
 | **Advanced** | The whole `config.json`, for everything the other tabs leave out. |
@@ -40,7 +40,7 @@ variable that holds its key.
 | Ctrl+K | Find a chat, or something to do |
 | Ctrl+B | Hide or show the left side |
 | Alt+N | New chat |
-| Alt+M | Switch between Chat and Build |
+| Alt+M | Switch between Chat, Build and Agent |
 | Alt+S | Settings |
 | / | Go to the text box |
 | Enter | Send (Shift+Enter adds a line). **Settings → Building** can swap this with Ctrl+Enter |
